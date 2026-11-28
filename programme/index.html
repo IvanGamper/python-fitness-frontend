@@ -7,7 +7,7 @@
     <title>Programme – Python Fitness</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../design.css?v=social-links-1">
-    <link rel="stylesheet" href="programme.css?v=plaene-1">
+    <link rel="stylesheet" href="programme.css?v=warenkorb-1">
 </head>
 <body class="content-page site-page">
 
@@ -74,7 +74,12 @@
 
 <main class="programmes-main">
     <section aria-labelledby="programmes-title">
-        <h2 id="programmes-title">PDF-Trainingspläne</h2>
+        <div class="programmes-heading">
+            <h2 id="programmes-title">PDF-Trainingspläne</h2>
+            <button class="cart-outline" id="shop-open" type="button" aria-haspopup="dialog" hidden>
+                Warenkorb (0)
+            </button>
+        </div>
         <div class="programme-grid">
             <article class="programme-card" id="upper-body-handstand">
                 <img src="../images/hero.jpg" alt="Ivan beim freien Handstand am Meer"
@@ -109,14 +114,56 @@
                         <li>Mobilisation der Brustwirbelsäule mit der Faszienrolle</li>
                     </ul>
                     <p>Du brauchst leichte Kurzhanteln, einen Kabelzug und eine Faszienrolle.</p>
-                    <a class="action-link"
+                    <a class="action-link" id="shop-direct-pay"
                        href="https://paypal.me/WanjaGamper/1EUR"
                        target="_blank" rel="noopener noreferrer">Mit PayPal bezahlen</a>
+                    <button class="action-link" id="shop-add" type="button"
+                            data-sku="PF-SHOULDER-MOBILITY" data-price-cents="100" hidden>
+                        In den Warenkorb
+                    </button>
                     <p>Schreib mir nach der Zahlung <a href="mailto:ivangamper1991@gmail.com?subject=Shoulder%20%26%20Mobility">per E-Mail</a>. Ich schicke dir den PDF-Plan nach Zahlungseingang zu.</p>
                 </div>
             </article>
         </div>
     </section>
+
+    <dialog class="shop-cart" id="shop-cart" aria-labelledby="shop-cart-title">
+        <div class="cart-header">
+            <h2 id="shop-cart-title">Warenkorb</h2>
+            <form method="dialog">
+                <button class="cart-close" type="submit" aria-label="Warenkorb schließen" autofocus>×</button>
+            </form>
+        </div>
+
+        <p id="shop-cart-empty">Dein Warenkorb ist leer.</p>
+        <div id="shop-cart-filled" hidden>
+            <article class="cart-item">
+                <img src="../images/Screenshot%202026-11-22%20004153.png"
+                     alt="" width="80" height="68" decoding="async">
+                <div>
+                    <h3>Shoulder &amp; Mobility</h3>
+                    <p>PDF-Trainingsplan</p>
+                    <button class="cart-remove" id="shop-remove" type="button">Entfernen</button>
+                </div>
+                <strong id="shop-item-price">1,00 €</strong>
+            </article>
+            <dl class="cart-total">
+                <dt>Gesamt</dt>
+                <dd id="shop-total">1,00 €</dd>
+            </dl>
+            <a class="action-link" id="shop-paypal" target="_blank" rel="noopener noreferrer">
+                Mit PayPal bezahlen
+            </a>
+            <p class="cart-delivery">
+                Schreib mir nach der Zahlung <a href="mailto:ivangamper1991@gmail.com?subject=Shoulder%20%26%20Mobility">per E-Mail</a>.
+                Ich schicke dir den PDF-Plan nach Zahlungseingang zu.
+            </p>
+            <button class="cart-outline cart-test" id="shop-test-order" type="button" hidden>
+                Testbestellung ans ERP senden
+            </button>
+        </div>
+        <p class="cart-status" id="shop-status" role="status"></p>
+    </dialog>
 </main>
 
 <footer class="shared-footer">
@@ -162,5 +209,6 @@
 </footer>
 
 <script src="../script.js?v=20261206-1"></script>
+<script src="shop.js?v=warenkorb-1"></script>
 </body>
 </html>
