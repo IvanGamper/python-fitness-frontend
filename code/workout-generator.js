@@ -7,6 +7,11 @@ const equipmentNamen = {
     rad: "Ergometer",
 };
 
+const uebungsfotos = new Map([
+    ["Kniebeugen", "kniebeuge"],
+    ["Tiefe Hocke", "kniebeuge"],
+]);
+
 const workoutArten = {
     flexibility: {
         name: "Flexibility",
@@ -19,6 +24,7 @@ const workoutArten = {
             { name: "Wadendehnung im Schrittstand", hinweis: "Lass die hintere Ferse am Boden und beuge das vordere Knie leicht." },
             { name: "Seitliche Gewichtsverlagerung im breiten Stand", hinweis: "Wechsle langsam die Seite und beuge jeweils ein Knie." },
             { name: "Schmetterlingssitz", hinweis: "Bring die Fußsohlen zusammen und lass die Knie locker sinken." },
+            { name: "Tiefe Hocke", hinweis: "Geh nur so tief, wie du das Gleichgewicht hältst, und komm ruhig wieder nach oben." },
             { name: "Hüftdehnung im Sitzen (Figure Four)", equipment: "stuhl", hinweis: "Leg einen Knöchel aufs andere Knie und neige dich bei Bedarf leicht vor." },
             { name: "Schulterkreise im Stand", schulter: true, hinweis: "Kreise langsam mit den Schultern, die Arme bleiben locker." },
             { name: "Brustwirbelsäulen-Rotation in Seitenlage", schulter: true, hinweis: "Führe den oberen Arm langsam zur Gegenseite und zurück." },
@@ -202,6 +208,16 @@ workoutFormular.addEventListener("submit", (event) => {
         name.textContent = uebung.equipment ? `${uebung.name} · ${equipmentNamen[uebung.equipment]}` : uebung.name;
         hinweis.textContent = uebung.hinweis;
         listenpunkt.append(name, hinweis);
+
+        const fotoId = uebungsfotos.get(uebung.name);
+        if (fotoId) {
+            const fotoLink = document.createElement("a");
+            fotoLink.href = `../workout/uebungen.html#${fotoId}`;
+            fotoLink.className = "exercise-photo-link";
+            fotoLink.textContent = "Foto ansehen";
+            fotoLink.setAttribute("aria-label", `Foto ansehen: ${uebung.name}`);
+            listenpunkt.append(fotoLink);
+        }
         return listenpunkt;
     }));
 

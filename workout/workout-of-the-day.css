@@ -32,6 +32,10 @@
     font-weight: 700;
 }
 
+.wod-card .wod-library-link {
+    margin-top: 0.75rem;
+}
+
 .wod-block {
     margin-top: 1.25rem;
     padding-top: 1rem;

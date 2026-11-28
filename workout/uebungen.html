@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Übungsbibliothek von Python Fitness für Kraft, Beweglichkeit und Cardio mit Übungsfotos und Trainingsideen.">
+    <title>Übungsbibliothek – Python Fitness</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../design.css?v=workout-nav-1">
+    <link rel="stylesheet" href="uebungen.css?v=2">
+</head>
+<body class="content-page site-page">
+<nav class="hero-nav site-nav" aria-label="Hauptnavigation">
+    <a class="nav-brand" href="../index.html#top" aria-label="Python Fitness Startseite">
+        PYTHON FITNESS
+    </a>
+
+    <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Menü öffnen"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>MENÜ</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/index.html">Programme</a>
+            <a href="../coaching/index.html">Coaching</a>
+            <a href="../about/index.html" lang="en">About</a>
+            <details class="workout-nav">
+                <summary>Workout</summary>
+                <div class="workout-submenu">
+                    <a href="index.html" lang="en">Workout of the Day</a>
+                    <a href="../code/index.html">Workout Generator</a>
+                    <a href="uebungen.html" aria-current="page">Übungsbibliothek</a>
+                </div>
+            </details>
+            <a href="../blog/index.html">Blog</a>
+        </div>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness auf Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness auf YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+<div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+<header class="page-title-band">
+    <h1>Übungsbibliothek</h1>
+</header>
+
+<main class="exercise-library">
+    <p class="exercise-library-index"><a href="#weitere-uebungen">Zur Übungsliste</a></p>
+    <section aria-labelledby="workout-exercises-title">
+        <h2 id="workout-exercises-title">Übungen im Workout</h2>
+        <article class="exercise-card" id="kniebeuge" aria-labelledby="kniebeuge-title">
+            <div class="exercise-squat-photos">
+                <img src="../images/Schlo%C3%9F%20Squat.jpg" alt="Ivan in der tiefen Hocke von vorn"
+                     width="2048" height="1538" decoding="async">
+                <img src="../images/Squat2.jpg" alt="Ivan in der tiefen Hocke von der Seite"
+                     width="1538" height="2048" loading="lazy" decoding="async">
+            </div>
+            <div class="exercise-card-copy">
+                <h3 id="kniebeuge-title">Kniebeuge und tiefe Hocke</h3>
+                <p>Bei der Kniebeuge gehst du kontrolliert nach unten und richtest dich wieder auf. Für die tiefe Hocke kannst du unten kurz bleiben, solange du das Gleichgewicht hältst.</p>
+                <p><a href="../code/index.html">Zum Workout-Generator</a></p>
+            </div>
+        </article>
+    </section>
+
+    <section aria-labelledby="skill-exercises-title">
+        <h2 id="skill-exercises-title">Flexibility &amp; Skills</h2>
+        <div class="exercise-grid">
+            <article class="exercise-card" id="front-split" aria-labelledby="front-split-title">
+                <img src="../images/Frontsplit.jpg" alt="Ivan im Front Split mit einem Bein vorn und einem Bein hinten"
+                     width="2048" height="1538" loading="lazy" decoding="async">
+                <div class="exercise-card-copy">
+                    <h3 id="front-split-title">Front Split</h3>
+                    <p>Spagat mit einem Bein nach vorn und einem Bein nach hinten.</p>
+                </div>
+            </article>
+            <article class="exercise-card" id="middle-split" aria-labelledby="middle-split-title">
+                <img src="../images/middle-split-kiesweg.jpg" alt="Ivan im seitlichen Spagat auf einem Kiesweg"
+                     width="2048" height="1538" loading="lazy" decoding="async">
+                <div class="exercise-card-copy">
+                    <h3 id="middle-split-title">Middle Split</h3>
+                    <p>Seitlicher Spagat, bei dem beide Beine zur Seite gehen.</p>
+                </div>
+            </article>
+            <article class="exercise-card" id="standing-backbend" aria-labelledby="standing-backbend-title">
+                <img src="../images/Backbned.jpg" alt="Ivan beugt sich im Stand nach hinten"
+                     width="1538" height="2048" loading="lazy" decoding="async">
+                <div class="exercise-card-copy">
+                    <h3 id="standing-backbend-title">Standing Backbend</h3>
+                    <p>Rückbeuge aus dem Stand.</p>
+                </div>
+            </article>
+            <article class="exercise-card" id="handstand" aria-labelledby="handstand-title">
+                <img src="../images/20260510_160407(1).jpg" alt="Ivan im Handstand auf einer Matte im Garten"
+                     width="1075" height="1251" loading="lazy" decoding="async">
+                <div class="exercise-card-copy">
+                    <h3 id="handstand-title">Handstand</h3>
+                    <p>Balance mit beiden Händen am Boden und den Füßen in der Luft.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section aria-labelledby="weitere-uebungen">
+        <h2 id="weitere-uebungen">Weitere Übungen</h2>
+        <div class="exercise-grid">
+            <section class="exercise-card exercise-card-copy" aria-labelledby="unterarme-handgelenke-title">
+                <h3 id="unterarme-handgelenke-title">Unterarme &amp; Handgelenke</h3>
+                <ul class="exercise-name-list">
+                    <li id="cable-wrist-strap-supination">Cable Wrist Strap Supination</li>
+                    <li id="cable-wrist-strap-pronation">Cable Wrist Strap Pronation</li>
+                    <li id="cable-wrist-extension">Cable Wrist Extension</li>
+                </ul>
+            </section>
+            <section class="exercise-card exercise-card-copy" aria-labelledby="oberkoerper-schultern-title">
+                <h3 id="oberkoerper-schultern-title">Oberkörper &amp; Schultern</h3>
+                <ul class="exercise-name-list">
+                    <li id="cable-chest-flys">Cable Chest Flys</li>
+                    <li id="liegestuetze">Liegestütze</li>
+                    <li id="dumbbell-preacher-curl">Dumbbell Preacher Curl</li>
+                    <li id="dumbbell-front-raise">Dumbbell Front Raise</li>
+                    <li id="cable-lateral-raise">Cable Lateral Raise</li>
+                </ul>
+            </section>
+            <section class="exercise-card exercise-card-copy" aria-labelledby="rumpf-title">
+                <h3 id="rumpf-title">Rumpf</h3>
+                <ul class="exercise-name-list">
+                    <li id="cable-twists">Cable Twists</li>
+                    <li id="long-plank-auf-der-box">Long Plank auf der Box</li>
+                    <li id="standing-dumbbell-twists">Standing Dumbbell Twists</li>
+                    <li id="ghd-sit-ups">GHD Sit-Ups</li>
+                </ul>
+            </section>
+            <section class="exercise-card exercise-card-copy" aria-labelledby="flexibility-skills-title">
+                <h3 id="flexibility-skills-title">Flexibility &amp; Skills</h3>
+                <ul class="exercise-name-list">
+                    <li id="pancake-stretch">Pancake Stretch</li>
+                    <li id="wall-butterfly-stretch-with-dumbbells">Wall Butterfly Stretch with Dumbbells</li>
+                    <li id="front-split-hold-with-front-foot-elevated">Front Split Hold with Front Foot Elevated</li>
+                    <li id="deep-squat-reach-rotate">Deep Squat Reach &amp; Rotate</li>
+                    <li id="thoracic-extension-on-blackroll-with-barbell">Thoracic Extension on Blackroll with Barbell</li>
+                    <li id="elevated-bridge-push-ups">Elevated Bridge Push-Ups</li>
+                    <li id="cobra-stretch">Cobra Stretch</li>
+                    <li id="wall-handstand">Wall Handstand</li>
+                </ul>
+            </section>
+            <section class="exercise-card exercise-card-copy" aria-labelledby="huefte-ruecken-title">
+                <h3 id="huefte-ruecken-title">Hüfte &amp; Rücken</h3>
+                <ul class="exercise-name-list">
+                    <li id="straight-leg-deadlift">Straight-Leg Deadlift</li>
+                    <li id="single-leg-good-morning">Single-Leg Good Morning</li>
+                    <li id="jefferson-curl">Jefferson Curl</li>
+                </ul>
+            </section>
+            <section class="exercise-card exercise-card-copy" aria-labelledby="nacken-title">
+                <h3 id="nacken-title">Nacken</h3>
+                <ul class="exercise-name-list">
+                    <li id="banded-neck-extension">Banded Neck Extension</li>
+                    <li id="banded-neck-flexion">Banded Neck Flexion</li>
+                    <li id="banded-neck-twists">Banded Neck Twists</li>
+                    <li id="banded-neck-rotations">Banded Neck Rotations</li>
+                </ul>
+            </section>
+            <section class="exercise-card exercise-card-copy" aria-labelledby="cardio-title">
+                <h3 id="cardio-title">Cardio</h3>
+                <ul class="exercise-name-list">
+                    <li id="rudern-am-ergometer">Rudern am Ergometer</li>
+                    <li id="spinning-bike">Spinning-Bike</li>
+                </ul>
+            </section>
+        </div>
+    </section>
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="../index.html">Python Fitness</a></h2>
+            <p>Personal Training &amp; Mobility<br>Vor Ort, outdoor und online</p>
+            <p>Bruchsal und Raum Karlsruhe</p>
+        </div>
+
+        <div>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="../programme/index.html">Programme</a></li>
+                <li><a href="../coaching/index.html">Coaching</a></li>
+                <li><a href="../about/index.html" lang="en">About</a></li>
+                <li><a href="../blog/index.html">Blog</a></li>
+                <li><a href="../index.html#newsletter">Handstand-Guide</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Kontakt</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=Hallo%20Ivan%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch."
+                       target="_blank" rel="noopener noreferrer">Erstgespräch per WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../datenschutz.html">Datenschutz</a>
+        <p>Kein Ersatz für medizinische Beratung.</p>
+    </div>
+</footer>
+<script src="../script.js?v=workout-nav-1"></script>
+</body>
+</html>

@@ -136,6 +136,16 @@
     padding-inline-start: 1.5rem;
 }
 
+.workout-library-link {
+    margin: 0 0 1rem;
+    text-align: right;
+}
+
+.workout-exercises .exercise-photo-link {
+    display: inline-block;
+    margin-top: 0.25rem;
+}
+
 .workout-exercises span {
     display: block;
     color: var(--pf-muted);

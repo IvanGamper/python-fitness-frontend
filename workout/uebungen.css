@@ -1,0 +1,82 @@
+.content-page .exercise-library {
+    width: min(calc(100% - 2 * var(--pf-gutter)), 62rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.content-page .exercise-library > section {
+    padding: 0;
+    margin: 0 0 2.5rem;
+    border: 0;
+}
+
+.content-page .exercise-library h2 {
+    margin: 0 0 1rem;
+}
+
+.exercise-library-index {
+    margin: 0 0 1.25rem;
+}
+
+#weitere-uebungen,
+.exercise-name-list li {
+    scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
+}
+
+.exercise-name-list {
+    display: grid;
+    gap: 0.35rem;
+    padding-inline-start: 1.3rem;
+    margin: 0.65rem 0 0;
+}
+
+.exercise-card {
+    scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
+    overflow: hidden;
+    border: 1px solid var(--pf-line);
+    border-radius: 12px;
+    background: var(--pf-paper);
+}
+
+.exercise-card:target {
+    outline: 2px solid var(--pf-link);
+    outline-offset: 3px;
+}
+
+.exercise-grid,
+.exercise-squat-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.exercise-squat-photos {
+    gap: 0.25rem;
+}
+
+.exercise-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: var(--pf-soft);
+}
+
+.exercise-card-copy {
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.exercise-card-copy h3,
+.exercise-card-copy p {
+    margin: 0;
+}
+
+.exercise-card-copy p {
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 38rem) {
+    .exercise-grid {
+        grid-template-columns: 1fr;
+    }
+}
