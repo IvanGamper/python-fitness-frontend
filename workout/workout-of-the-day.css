@@ -1,0 +1,123 @@
+.content-page .wod-main {
+    width: min(calc(100% - 2 * var(--pf-gutter)), 52rem);
+    display: grid;
+    gap: 1.25rem;
+}
+
+.wod-card {
+    min-width: 0;
+    padding: clamp(1.1rem, 4vw, 2rem);
+    border: 1px solid var(--pf-line);
+    border-radius: 12px;
+    background: var(--pf-paper);
+}
+
+.wod-card :is(h2, h3, p, ol) {
+    margin: 0;
+}
+
+.wod-card h2 {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.wod-card .wod-meta,
+.wod-note {
+    color: var(--pf-muted);
+    font-size: 0.9rem;
+}
+
+.wod-card .wod-meta {
+    margin-bottom: 0.55rem;
+    font-weight: 700;
+}
+
+.wod-block {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pf-line);
+}
+
+.wod-block h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.1rem;
+}
+
+.wod-block ol {
+    margin-top: 0.5rem;
+    padding-inline-start: 1.35rem;
+}
+
+.wod-form {
+    display: grid;
+    gap: 0.8rem;
+    margin-block: 1rem;
+}
+
+.wod-form label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+}
+
+.wod-form :is(input, textarea) {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 6px;
+    color: var(--pf-ink);
+    background: var(--pf-paper);
+    font: inherit;
+}
+
+.wod-form textarea {
+    resize: vertical;
+}
+
+.wod-form :is(input, textarea):focus-visible {
+    outline: 2px solid var(--pf-link);
+    outline-offset: 2px;
+}
+
+.wod-form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#wod-comment-status:not(:empty) {
+    margin-bottom: 1rem;
+}
+
+#wod-comment-status[data-tone="error"] {
+    color: #9c2e24;
+}
+
+.wod-comments {
+    list-style: none;
+    padding: 0;
+}
+
+.wod-comments li {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--pf-line);
+    overflow-wrap: anywhere;
+}
+
+.wod-comment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 0.75rem;
+    margin-bottom: 0.3rem;
+}
+
+.wod-comment-meta time {
+    color: var(--pf-muted);
+    font-size: 0.85rem;
+}
+
+.wod-comments p {
+    white-space: pre-wrap;
+}
