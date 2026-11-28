@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (toggle && panel) {
         const desktopMenu = window.matchMedia("(min-width: 1280px)");
+        const workoutMenu = panel.querySelector(".workout-nav");
 
         const setMenuState = (isOpen) => {
             panel.classList.toggle("open", isOpen);
@@ -33,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
             toggle.setAttribute("aria-expanded", String(isOpen));
             toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
             backdrop?.classList.toggle("open", isOpen);
+            if (!isOpen && workoutMenu) workoutMenu.open = false;
         };
 
         toggle.addEventListener("click", () => {
@@ -50,8 +52,19 @@ document.addEventListener("DOMContentLoaded", () => {
             link.addEventListener("click", () => setMenuState(false));
         });
 
+        document.addEventListener("click", (event) => {
+            if (workoutMenu?.open && !workoutMenu.contains(event.target)) {
+                workoutMenu.open = false;
+            }
+        });
+
         document.addEventListener("keydown", (event) => {
             if (event.key === "Escape") {
+                if (workoutMenu?.open) {
+                    workoutMenu.open = false;
+                    workoutMenu.querySelector("summary").focus();
+                    return;
+                }
                 setMenuState(false);
             }
         });

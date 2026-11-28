@@ -120,9 +120,99 @@ body.code-page {
     text-underline-offset: 0.28em;
 }
 
+.workout-nav {
+    position: relative;
+    color: var(--pf-dark-text);
+}
+
+.workout-nav > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.28rem 0;
+    list-style: none;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    cursor: pointer;
+}
+
+.workout-nav > summary::-webkit-details-marker {
+    display: none;
+}
+
+.workout-nav > summary::after {
+    content: "";
+    width: 0.46rem;
+    height: 0.46rem;
+    margin-top: -0.2rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.workout-nav[open] > summary::after {
+    margin-top: 0.2rem;
+    transform: rotate(225deg);
+}
+
+.workout-nav > summary:is(:hover, :focus-visible),
+.workout-nav[open] > summary {
+    color: var(--pf-accent);
+}
+
+.workout-nav:has(a[aria-current="page"]) > summary {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+}
+
+.workout-submenu {
+    display: grid;
+    gap: 0.15rem;
+    margin-block: 0.35rem 0.55rem;
+    padding-inline-start: 0.9rem;
+    border-inline-start: 1px solid rgb(255 255 255 / 28%);
+}
+
+.nav-panel .nav-panel-links .workout-submenu a {
+    padding: 0.58rem 0;
+    font-size: 1rem;
+    letter-spacing: normal;
+    line-height: 1.25;
+}
+
+.nav-panel .nav-panel-links .workout-submenu a:is(:hover, :focus-visible) {
+    transform: none;
+}
+
 @media (min-width: 1280px) {
     .site-nav .nav-panel-links {
         gap: clamp(1.5rem, 3vw, 2.75rem);
+    }
+
+    .workout-nav > summary {
+        padding-block: 0.65rem;
+        font-size: 0.875rem;
+        letter-spacing: normal;
+        line-height: 1.25;
+    }
+
+    .workout-submenu {
+        position: absolute;
+        top: 100%;
+        left: -0.7rem;
+        min-width: max-content;
+        margin: 0;
+        padding: 0.45rem 0.85rem;
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 6px;
+        background: var(--pf-dark);
+        box-shadow: 0 0.7rem 1.5rem rgb(0 0 0 / 18%);
+    }
+
+    .nav-panel .nav-panel-links .workout-submenu a {
+        font-size: 0.9rem;
     }
 }
 
