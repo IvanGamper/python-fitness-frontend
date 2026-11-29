@@ -4,6 +4,72 @@
     gap: 1.25rem;
 }
 
+.wod-day-nav {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, max-content) 2.75rem;
+    grid-template-areas: "previous date next";
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.35rem, 2.5vw, 1rem);
+}
+
+.wod-day-nav time {
+    grid-area: date;
+    font-weight: 750;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.wod-day-prev {
+    grid-area: previous;
+}
+
+.wod-day-next {
+    grid-area: next;
+}
+
+.content-page main .wod-day-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 50%;
+    background: var(--pf-paper);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.content-page main .wod-day-nav a:is(:hover, :focus-visible) {
+    background: var(--pf-dark);
+    color: var(--pf-dark-text);
+}
+
+.wod-workout {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.wod-media {
+    width: min(100%, 14rem);
+    justify-self: center;
+    margin: 0;
+}
+
+.wod-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+@media (min-width: 48rem) {
+    .wod-workout:has(.wod-media) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+    }
+}
+
 .wod-card {
     min-width: 0;
     padding: clamp(1.1rem, 4vw, 2rem);

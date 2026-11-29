@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Das Workout of the Day von Python Fitness mit Trainingsanleitung und Kommentaren.">
+    <title>Mobility für Hüfte und Beine · 28. November 2026 – Python Fitness</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../design.css?v=workout-nav-1">
+    <link rel="stylesheet" href="workout-of-the-day.css?v=wod-archive-1">
+</head>
+<body class="content-page site-page">
+<nav class="hero-nav site-nav" aria-label="Hauptnavigation">
+    <a class="nav-brand" href="../index.html#top" aria-label="Python Fitness Startseite">
+        PYTHON FITNESS
+    </a>
+
+    <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Menü öffnen"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>MENÜ</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/index.html">Programme</a>
+            <a href="../coaching/index.html">Coaching</a>
+            <a href="../about/index.html" lang="en">About</a>
+            <details class="workout-nav">
+                <summary>Workout</summary>
+                <div class="workout-submenu">
+                    <a href="index.html" lang="en">Workout of the Day</a>
+                    <a href="../code/index.html">Workout Generator</a>
+                    <a href="uebungen.html">Übungsbibliothek</a>
+                </div>
+            </details>
+            <a href="../blog/index.html">Blog</a>
+        </div>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness auf Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness auf YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+<div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+<header class="page-title-band">
+    <h1 lang="en">Workout of the Day</h1>
+</header>
+
+<main class="wod-main">
+    <nav class="wod-day-nav" aria-label="Workouts nach Datum">
+        <time datetime="2026-11-28">Samstag, 28. November 2026</time>
+        <a class="wod-day-arrow wod-day-next" href="index.html" rel="next" aria-label="Nächstes Workout am 29. November 2026">→</a>
+    </nav>
+
+    <section class="wod-card" aria-labelledby="wod-title" data-workout-id="mobility-huefte-beine-15">
+        <p class="wod-meta">15 Minuten · Ohne Geräte</p>
+        <h2 id="wod-title">Mobility für Hüfte und Beine</h2>
+        <p class="wod-library-link"><a href="uebungen.html">Übungsbibliothek ansehen</a></p>
+        <div class="wod-block">
+            <h3>Aufwärmen · 3 Minuten</h3>
+            <p>Geh locker auf der Stelle. Nimm ein paar kleine <a href="uebungen.html#kniebeuge">Kniebeugen</a> dazu und verlagere dein Gewicht von einer Seite auf die andere.</p>
+        </div>
+        <div class="wod-block">
+            <h3>Hauptteil · 8 Minuten</h3>
+            <p>Mach zwei Runden. Pro Übung hast du 45 Sekunden Bewegung und 15 Sekunden zum Wechseln. Teile die Zeit bei einseitigen Übungen auf beide Seiten auf.</p>
+            <ol>
+                <li>90/90-Hüftwechsel</li>
+                <li>Seitliche Gewichtsverlagerung im breiten Stand</li>
+                <li>Hüftbeuger-Dehnung im Halbkniestand</li>
+                <li>Wadendehnung im Schrittstand</li>
+            </ol>
+        </div>
+        <div class="wod-block">
+            <h3>Ausklang · 4 Minuten</h3>
+            <p>Geh locker aus. Wenn du möchtest, wiederhole eine der Bewegungen in ruhigem Tempo.</p>
+        </div>
+    </section>
+
+    <section class="wod-card" aria-labelledby="comment-title">
+        <h2 id="comment-title">Kommentare</h2>
+        <form id="wod-comment-form" class="wod-form">
+            <div>
+                <label for="wod-comment-name">Name oder Nickname</label>
+                <input id="wod-comment-name" name="name" required maxlength="40" autocomplete="nickname">
+            </div>
+            <div>
+                <label for="wod-comment-text">Kommentar</label>
+                <textarea id="wod-comment-text" name="text" rows="4" required maxlength="500"></textarea>
+            </div>
+            <p class="wod-note">Kommentare sind öffentlich sichtbar.</p>
+            <button class="action-link" type="submit" disabled>Kommentar posten</button>
+            <noscript><p class="wod-note">Aktiviere JavaScript, um Kommentare zu lesen und zu schreiben.</p></noscript>
+        </form>
+        <p id="wod-comment-status" class="wod-note" role="status"></p>
+        <p id="wod-comment-empty" class="wod-note">Kommentare werden geladen…</p>
+        <ol id="wod-comments" class="wod-comments" aria-label="Neueste Kommentare"></ol>
+    </section>
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="../index.html">Python Fitness</a></h2>
+            <p>Personal Training &amp; Mobility<br>Vor Ort, outdoor und online</p>
+            <p>Bruchsal und Raum Karlsruhe</p>
+        </div>
+
+        <div>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="../programme/index.html">Programme</a></li>
+                <li><a href="../coaching/index.html">Coaching</a></li>
+                <li><a href="../about/index.html" lang="en">About</a></li>
+                <li><a href="../blog/index.html">Blog</a></li>
+                <li><a href="../index.html#newsletter">Handstand-Guide</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Kontakt</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=Hallo%20Ivan%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch."
+                       target="_blank" rel="noopener noreferrer">Erstgespräch per WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../datenschutz.html">Datenschutz</a>
+        <p>Kein Ersatz für medizinische Beratung.</p>
+    </div>
+</footer>
+<script src="../script.js?v=workout-nav-1"></script>
+<script src="workout-of-the-day.js"></script>
+</body>
+</html>
