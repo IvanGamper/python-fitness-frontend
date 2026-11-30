@@ -1,3 +1,42 @@
+body.about-page {
+    isolation: isolate;
+    background: #16201c;
+}
+
+.about-background {
+    position: fixed;
+    inset: var(--pf-nav-height) 0 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% - var(--pf-nav-height));
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+}
+
+.about-hero {
+    display: grid;
+    align-items: center;
+    min-height: max(19rem, calc(100svh - var(--pf-nav-height) - 2rem));
+    background: linear-gradient(90deg, rgb(12 22 19 / 80%), rgb(12 22 19 / 48%) 35%, transparent 63%);
+    color: var(--pf-dark-text);
+}
+
+.about-hero-copy {
+    width: min(calc(100% - 2 * var(--pf-gutter)), 67rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.about-hero h1 {
+    max-width: min(15ch, 43%);
+    margin: 0;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
 .about-page .about-main {
     width: 100%;
     padding: 0;
@@ -5,10 +44,12 @@
 
 .about-page .about-main > .about-shoulder {
     box-sizing: border-box;
-    width: min(100%, calc(63rem + 2 * var(--pf-gutter)));
-    margin: 0 auto;
-    padding: clamp(2rem, 5vw, 4rem) var(--pf-gutter);
-    border: 0;
+    width: min(calc(100% - 2 * var(--pf-gutter)), 67rem);
+    margin: clamp(1.25rem, 4vw, 2.75rem) auto;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid var(--pf-line);
+    border-radius: 14px;
+    background: rgb(250 249 245 / 94%);
     scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
 }
 
@@ -33,14 +74,6 @@
 
 .about-feature > .about-media {
     grid-area: media;
-}
-
-.about-feature h1 {
-    margin: 0 0 1.25rem;
-    font-size: clamp(2rem, 4.6vw, 3.6rem);
-    font-weight: 750;
-    line-height: 1.08;
-    letter-spacing: -0.045em;
 }
 
 .about-page .about-feature h2 {
@@ -97,6 +130,7 @@
     border-top: 1px solid var(--pf-line);
     border-bottom: 0;
     background: var(--pf-soft);
+    background: color-mix(in srgb, var(--pf-soft) 92%, transparent);
 }
 
 .about-approach-inner {
@@ -148,6 +182,26 @@
 }
 
 @media (max-width: 760px) {
+    .about-background {
+        height: min(54svh, 25rem);
+        object-position: 53% center;
+    }
+
+    .about-hero {
+        min-height: 0;
+        align-items: end;
+        background: linear-gradient(180deg, transparent 35%, rgb(12 22 19 / 80%) 94%);
+    }
+
+    .about-hero-copy {
+        padding-top: min(66.67vw, 28rem);
+        padding-bottom: 1.5rem;
+    }
+
+    .about-hero h1 {
+        max-width: 18ch;
+    }
+
     .about-approach-inner,
     .about-feature {
         grid-template-columns: minmax(0, 1fr);

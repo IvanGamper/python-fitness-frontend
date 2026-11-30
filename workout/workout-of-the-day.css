@@ -1,7 +1,34 @@
+body.wod-page {
+    isolation: isolate;
+    background: #23312a;
+}
+
+.wod-background {
+    position: fixed;
+    inset: var(--pf-nav-height) 0 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% - var(--pf-nav-height));
+    object-fit: cover;
+    object-position: 56% center;
+    pointer-events: none;
+}
+
+.wod-page .page-title-band {
+    box-sizing: border-box;
+    display: grid;
+    align-content: center;
+    min-height: clamp(11rem, 24vw, 19rem);
+    border: 0;
+    background: linear-gradient(0deg, rgb(10 26 26 / 64%), rgb(10 26 26 / 27%));
+    color: var(--pf-dark-text);
+}
+
 .content-page .wod-main {
     width: min(calc(100% - 2 * var(--pf-gutter)), 52rem);
     display: grid;
     gap: 1.25rem;
+    padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
 .wod-day-nav {
@@ -15,6 +42,10 @@
 
 .wod-day-nav time {
     grid-area: date;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    background: var(--pf-dark);
+    color: var(--pf-dark-text);
     font-weight: 750;
     text-align: center;
     line-height: 1.25;
