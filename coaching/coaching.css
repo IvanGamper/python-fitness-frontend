@@ -1,5 +1,37 @@
+body.coaching-page {
+    isolation: isolate;
+    background: #142421;
+}
+
+.coaching-background {
+    position: fixed;
+    inset: var(--pf-nav-height) 0 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% - var(--pf-nav-height));
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+.coaching-hero {
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
+    min-height: clamp(18rem, 32vw, 26rem);
+    background: linear-gradient(90deg, rgb(12 25 30 / 82%), rgb(12 25 30 / 39%) 55%, transparent 83%);
+    color: var(--pf-dark-text);
+}
+
+.coaching-hero-copy {
+    width: min(calc(100% - 2 * var(--pf-gutter)), 68rem);
+    margin-inline: auto;
+    padding-block: clamp(2rem, 6vw, 4rem);
+}
+
 .coaching-page .coaching-main {
     width: min(calc(100% - 2 * var(--pf-gutter)), 68rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
 .coaching-layout {
@@ -7,19 +39,23 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
+    padding: clamp(1.15rem, 4vw, 2.5rem);
+    border: 1px solid var(--pf-line);
+    border-radius: 14px;
+    background: rgb(250 249 245 / 92%);
 }
 
 .coaching-page .coaching-kicker {
     margin: 0 0 0.8rem;
-    color: var(--pf-link);
+    color: var(--pf-accent);
     font-size: 0.875rem;
     font-weight: 750;
     letter-spacing: 0.085em;
     text-transform: uppercase;
 }
 
-.coaching-process h1 {
-    max-width: 14ch;
+.coaching-hero h1 {
+    max-width: 17ch;
     margin: 0;
     font-size: clamp(2.25rem, 5vw, 4.2rem);
     font-weight: 760;
@@ -30,7 +66,7 @@
 
 .coaching-intro {
     max-width: 46ch;
-    margin: 1.15rem 0 1.8rem;
+    margin: 1.15rem 0 0;
     font-size: 1.1rem;
 }
 
@@ -105,16 +141,18 @@
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     gap: clamp(1.25rem, 5vw, 4rem);
-    margin: var(--pf-section-space) 0 0;
+    margin: clamp(1.25rem, 4vw, 2.75rem) 0 0;
     padding: clamp(1.35rem, 4vw, 2.5rem);
     border: 1px solid var(--pf-line);
     border-radius: 8px;
     background: var(--pf-soft);
+    background: color-mix(in srgb, var(--pf-soft) 93%, transparent);
 }
 
 .coaching-page .coaching-main > .coaching-inquiry {
     scroll-margin-top: calc(var(--pf-nav-height) + 1.5rem);
     background: var(--pf-paper);
+    background: color-mix(in srgb, var(--pf-paper) 95%, transparent);
 }
 
 .coaching-page :is(.coaching-fit, .coaching-inquiry) h2 {
@@ -213,7 +251,16 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .coaching-process h1 {
+    .coaching-background {
+        height: min(72svh, 32rem);
+        object-position: 53% center;
+    }
+
+    .coaching-hero {
+        background: linear-gradient(90deg, rgb(12 25 30 / 83%), rgb(12 25 30 / 46%));
+    }
+
+    .coaching-hero h1 {
         max-width: none;
     }
 }

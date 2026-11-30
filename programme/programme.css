@@ -1,5 +1,49 @@
+body.programmes-page {
+    isolation: isolate;
+    background: #14221c;
+}
+
+.programmes-background {
+    position: fixed;
+    inset: var(--pf-nav-height) 0 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% - var(--pf-nav-height));
+    object-fit: cover;
+    object-position: center 53%;
+    pointer-events: none;
+}
+
+.programmes-page .page-title-band {
+    box-sizing: border-box;
+    display: grid;
+    align-content: end;
+    min-height: clamp(14rem, 25vw, 22rem);
+    padding: clamp(1.75rem, 4vw, 3.5rem) max(var(--pf-gutter), calc((100% - 63rem) / 2));
+    border: 0;
+    background: linear-gradient(90deg, rgb(9 23 18 / 86%), rgb(9 23 18 / 32%) 60%, transparent);
+    color: var(--pf-dark-text);
+    text-align: left;
+}
+
+.programmes-page .page-title-band :is(h1, p) {
+    color: var(--pf-dark-text);
+}
+
 .content-page .programmes-main {
     width: min(calc(100% - 2 * var(--pf-gutter)), 63rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.content-page .programmes-main > section {
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--pf-line);
+    border-radius: 14px;
+    background: rgb(250 249 245 / 92%);
+}
+
+.content-page .programmes-main #mobility-plan-title {
+    margin-top: 0;
 }
 
 .programmes-main [hidden] {
@@ -216,6 +260,15 @@
 }
 
 @media (max-width: 760px) {
+    .programmes-background {
+        height: min(75svh, 32rem);
+        object-position: center 70%;
+    }
+
+    .programmes-page .page-title-band {
+        background: linear-gradient(0deg, rgb(9 23 18 / 90%), rgb(9 23 18 / 16%) 85%);
+    }
+
     .programme-grid {
         grid-template-columns: minmax(0, 1fr);
     }
