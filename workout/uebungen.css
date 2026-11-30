@@ -29,6 +29,22 @@
     margin: 0.65rem 0 0;
 }
 
+.exercise-short {
+    width: min(100%, 16rem);
+    margin-block: 0.6rem 0.35rem;
+}
+
+.exercise-short iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border: 0;
+    border-radius: 8px;
+    background: var(--pf-dark);
+    margin-bottom: 0.4rem;
+}
+
 .exercise-card {
     scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
     overflow: hidden;

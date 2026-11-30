@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../design.css?v=workout-nav-1">
-    <link rel="stylesheet" href="blog.css?v=spalten-1">
+    <link rel="stylesheet" href="blog.css?v=blog-hero-3">
 </head>
-<body class="content-page site-page">
+<body class="content-page site-page blog-page">
 
 <nav class="hero-nav site-nav" aria-label="Hauptnavigation">
     <a class="nav-brand" href="../index.html#top" aria-label="Python Fitness Startseite">
@@ -73,36 +73,57 @@
 
 <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
 
-<main class="blog-main">
-    <div class="blog-posts">
-        <article class="blog-intro" aria-labelledby="blog-title">
-            <h1 id="blog-title">Blog</h1>
-            <p>
-                Hier schreibe ich über Krafttraining und Beweglichkeit. Ich teile Erfahrungen
-                aus meinem Training und Leben.
-            </p>
-        </article>
+<img class="blog-background" src="../images/blog-header.png" alt="" fetchpriority="high" decoding="async">
 
-        <article>
-            <h2>
-                <a href="front-split-middle-split-standing-backbend-squat.html">Front Split, Middle Split, Standing Backbend und Squat</a>
-            </h2>
-            <p>Worauf ich beim Spagat, bei der Rückbeuge und in der tiefen Hocke achte. Mit sechs Fotos aus meinem Training.</p>
-        </article>
-
-        <article>
-            <h2>
-                <a href="bodyrebuilding-teil-1.html">
-                    Bodyrebuilding – Teil 1: Warum Bodybuilding heilen kann
-                </a>
-            </h2>
-            <p>
-                Über Dysbalancen, Schmerzen und warum richtiges Krafttraining mehr heilt als Stretching.
-            </p>
-        </article>
-
-        <a href="../index.html">Zurück zur Startseite</a>
+<header class="blog-hero">
+    <div class="blog-hero-copy">
+        <h1 id="blog-title">Blog</h1>
+        <p>Hier schreibe ich über Krafttraining und Beweglichkeit. Ich teile Erfahrungen aus meinem Training und Leben.</p>
+        <a class="blog-cta" href="#artikel">Artikel entdecken <span aria-hidden="true">↓</span></a>
     </div>
+</header>
+
+<main class="blog-main">
+    <section class="blog-posts" id="artikel" aria-labelledby="blog-posts-title" data-blog-slider>
+        <div class="blog-posts-toolbar">
+            <h2 id="blog-posts-title">Meine Artikel</h2>
+            <div class="blog-slider-controls" hidden>
+                <button type="button" data-blog-previous aria-label="Vorheriger Artikel" aria-controls="blog-stories">←</button>
+                <span data-blog-position role="status"></span>
+                <button type="button" data-blog-next aria-label="Nächster Artikel" aria-controls="blog-stories">→</button>
+            </div>
+        </div>
+
+        <div class="blog-stories" id="blog-stories">
+            <article class="blog-story" data-blog-slide>
+                <div class="blog-story-image">
+                    <img src="../images/Frontsplit.jpg" alt="Ivan im Front Split mit einem Bein vorn und einem Bein hinten"
+                         width="2048" height="1538" loading="lazy" decoding="async">
+                </div>
+                <div class="blog-story-copy">
+                    <h3 id="blog-story-flexibility">Front Split, Middle Split, Standing Backbend und Squat</h3>
+                    <p>Worauf ich beim Spagat, bei der Rückbeuge und in der tiefen Hocke achte. Mit sechs Fotos aus meinem Training.</p>
+                    <a class="blog-cta" href="front-split-middle-split-standing-backbend-squat.html"
+                       aria-describedby="blog-story-flexibility">Artikel lesen <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+
+            <article class="blog-story blog-story-strength" data-blog-slide>
+                <div class="blog-story-image">
+                    <img src="../images/lv_0_20260531111602.jpg" alt="Ivan von hinten beim Krafttraining an einem Gerät"
+                         width="886" height="1920" loading="lazy" decoding="async">
+                </div>
+                <div class="blog-story-copy">
+                    <h3 id="blog-story-bodyrebuilding">Bodyrebuilding – Teil 1: Warum Bodybuilding heilen kann</h3>
+                    <p>Über Dysbalancen, Schmerzen und warum richtiges Krafttraining mehr heilt als Stretching.</p>
+                    <a class="blog-cta" href="bodyrebuilding-teil-1.html"
+                       aria-describedby="blog-story-bodyrebuilding">Artikel lesen <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        </div>
+
+        <a class="blog-home-link" href="../index.html">Zurück zur Startseite</a>
+    </section>
 
     <aside class="medium-articles" aria-labelledby="medium-articles-title">
         <h2 id="medium-articles-title">Meine Artikel auf Medium</h2>
@@ -176,5 +197,6 @@
 </footer>
 
 <script src="../script.js?v=workout-nav-1"></script>
+<script src="blog-slider.js"></script>
 </body>
 </html>
