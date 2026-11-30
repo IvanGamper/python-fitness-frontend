@@ -260,18 +260,37 @@ body.code-page {
 
 /* Startseite: Guide, Vorstellung, Coaching-Angebote */
 
+body.home-page {
+    isolation: isolate;
+    background: #0a1b22;
+}
+
+.home-background {
+    position: fixed;
+    inset: var(--pf-nav-height) 0 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100% - var(--pf-nav-height));
+    object-fit: cover;
+    object-position: right center;
+    pointer-events: none;
+}
+
 .home-page .hero {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
     height: auto;
-    min-height: 0;
+    min-height: max(35rem, calc(100svh - var(--pf-nav-height)));
     padding: clamp(2.75rem, 6vw, 5.5rem) var(--pf-gutter) clamp(2.75rem, 5vw, 4.5rem);
-    background: var(--pf-dark);
+    background: linear-gradient(90deg, rgb(5 20 27 / 62%), rgb(5 20 27 / 22%) 50%, transparent 76%);
     color: var(--pf-dark-text);
-    text-align: center;
+    text-align: left;
 }
 
 .home-page .hero-content {
-    max-width: 58rem;
+    width: min(100%, var(--pf-width));
+    max-width: none;
     margin: 0 auto;
 }
 
@@ -280,6 +299,7 @@ body.code-page {
 }
 
 .home-page .hero h1 {
+    max-width: min(64%, 45rem);
     margin: 0.75rem 0 1rem;
     color: var(--pf-dark-text);
     font: 750 clamp(2.1rem, 4.25vw, 4.25rem) / 1.07 system-ui, sans-serif;
@@ -289,19 +309,20 @@ body.code-page {
 
 .home-page .hero .hero-lead {
     max-width: 50ch;
-    margin: 0 auto;
+    margin: 0;
     color: var(--pf-dark-muted);
     font-size: clamp(1rem, 1.4vw, 1.18rem);
 }
 
 .home-page .newsletter-content {
     box-sizing: border-box;
-    width: min(100%, 37rem);
-    margin: clamp(1.6rem, 4vw, 2.6rem) auto 1.25rem;
+    width: min(100%, 54vw, 34rem);
+    margin: clamp(1.6rem, 4vw, 2.6rem) 0 1.25rem;
     padding: clamp(1.15rem, 3vw, 1.8rem);
     border: 1px solid var(--pf-dark-line);
     border-radius: 10px;
     background: var(--pf-dark-surface);
+    background: color-mix(in srgb, var(--pf-dark-surface) 90%, transparent);
     text-align: left;
 }
 
@@ -364,6 +385,7 @@ body.code-page {
     padding: var(--pf-section-space) max(var(--pf-gutter), calc((100% - var(--pf-width)) / 2));
     border-top: 1px solid var(--pf-line);
     background: var(--pf-page);
+    background: color-mix(in srgb, var(--pf-page) 90%, transparent);
     box-shadow: none;
     clip-path: none;
 }
@@ -374,6 +396,7 @@ body.code-page {
 
 .home-page :is(.skills-section, .contact-section) {
     background: var(--pf-soft);
+    background: color-mix(in srgb, var(--pf-soft) 90%, transparent);
 }
 
 .home-page .section-intro {
@@ -517,6 +540,7 @@ body.code-page {
 
 .home-page .offer-section {
     background: var(--pf-dark);
+    background: color-mix(in srgb, var(--pf-dark) 80%, transparent);
     color: var(--pf-dark-text);
 }
 
@@ -734,6 +758,28 @@ body.code-page {
 
     .shared-footer-brand {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 42rem) {
+    .home-background {
+        height: clamp(20rem, 48svh, 27rem);
+        object-position: 88% center;
+    }
+
+    .home-page .hero {
+        min-height: 0;
+        padding-top: clamp(13rem, 33svh, 18rem);
+        background: linear-gradient(180deg, transparent 23%, rgb(10 27 34 / 74%) 49%, #0a1b22 67%);
+    }
+
+    .home-page .hero h1 {
+        max-width: none;
+        text-wrap: initial;
+    }
+
+    .home-page .newsletter-content {
+        width: min(100%, 34rem);
     }
 }
 
