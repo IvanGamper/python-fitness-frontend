@@ -84,6 +84,54 @@ document.addEventListener("DOMContentLoaded", () => {
         aboutMedien.forEach((medium) => observer.observe(medium));
     }
 
+    const hintergrundVideo = document.getElementById("home-background-video");
+    const videoSchalter = document.getElementById("home-video-toggle");
+
+    if (hintergrundVideo && videoSchalter) {
+        let manuellPausiert = false;
+
+        const aktualisiereVideoSchalter = () => {
+            videoSchalter.textContent = hintergrundVideo.paused
+                ? "Hintergrundvideo abspielen"
+                : "Hintergrundvideo pausieren";
+        };
+
+        const spieleHintergrundVideo = () => {
+            hintergrundVideo.hidden = false;
+            hintergrundVideo.src ||= hintergrundVideo.dataset.source;
+            hintergrundVideo.play().catch(() => {
+                if (hintergrundVideo.paused) hintergrundVideo.hidden = true;
+            });
+        };
+
+        const aktualisiereBewegung = () => {
+            videoSchalter.hidden = !bewegungErlaubt.matches || Boolean(hintergrundVideo.error);
+            if (!bewegungErlaubt.matches) {
+                hintergrundVideo.pause();
+                hintergrundVideo.hidden = true;
+            } else if (!manuellPausiert && !hintergrundVideo.error) {
+                spieleHintergrundVideo();
+            }
+        };
+
+        videoSchalter.addEventListener("click", () => {
+            manuellPausiert = !hintergrundVideo.paused;
+            if (manuellPausiert) {
+                hintergrundVideo.pause();
+            } else {
+                spieleHintergrundVideo();
+            }
+        });
+        hintergrundVideo.addEventListener("play", aktualisiereVideoSchalter);
+        hintergrundVideo.addEventListener("pause", aktualisiereVideoSchalter);
+        hintergrundVideo.addEventListener("error", () => {
+            hintergrundVideo.hidden = true;
+            videoSchalter.hidden = true;
+        });
+        bewegungErlaubt.addEventListener("change", aktualisiereBewegung);
+        aktualisiereBewegung();
+    }
+
     // Anmeldung für den Handstand-Guide
     const signupForm = document.getElementById("signup-form");
     const emailInput = document.getElementById("email");

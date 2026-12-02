@@ -11,7 +11,7 @@
     <title>Python Fitness</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css?v=20261206-1">
-    <link rel="stylesheet" href="design.css?v=home-handstand-2">
+    <link rel="stylesheet" href="design.css?v=home-video-6">
 </head>
 <body class="home-page site-page">
 
@@ -95,6 +95,9 @@
 </aside>
 
 <img class="home-background" src="images/home-handstand-background.png" alt="" fetchpriority="high" decoding="async">
+<video id="home-background-video" class="home-background home-background-video" aria-hidden="true"
+       data-source="Videos/python-fitness-hintergrund.mp4" poster="images/home-handstand-background.png"
+       muted loop playsinline preload="none" hidden></video>
 
 <header id="top" class="hero">
     <div class="hero-content">
@@ -120,7 +123,12 @@
             <div id="download-area" aria-live="polite"></div>
         </section>
 
-        <a class="hero-secondary" href="#angebot">Coaching entdecken</a>
+        <div class="hero-actions">
+            <a class="hero-secondary" href="#angebot">Coaching entdecken</a>
+            <button type="button" class="home-video-toggle" id="home-video-toggle" hidden>
+                Hintergrundvideo abspielen
+            </button>
+        </div>
     </div>
 </header>
 
@@ -318,7 +326,7 @@
     </div>
 </footer>
 
-<script src="script.js?v=workout-nav-1"></script>
+<script src="script.js?v=home-video-1"></script>
 
 
 <script src="cookie-consent.js?v=20261105-1"></script>
