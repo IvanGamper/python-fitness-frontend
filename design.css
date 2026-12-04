@@ -580,13 +580,13 @@ body.home-page {
     color: var(--pf-link);
 }
 
-.home-page :is(.target-cards, .skills-grid, .process-grid, .offer-main-grid) {
+.home-page :is(.skills-grid, .offer-main-grid) {
     max-width: none;
     margin-inline: 0;
     gap: 1rem;
 }
 
-.home-page :is(.target-card, .skill-card, .process-card) {
+.home-page .skill-card {
     box-sizing: border-box;
     min-width: 0;
     min-height: 0;
@@ -596,29 +596,24 @@ body.home-page {
     background: var(--pf-paper);
 }
 
-.home-page .target-card:hover {
-    transform: none;
-}
-
 .home-page .skill-card.featured {
     border-top: 3px solid var(--pf-link);
 }
 
-.home-page :is(.target-card, .skill-card, .process-card) h3 {
+.home-page .skill-card h3 {
     color: var(--pf-ink);
     font-size: clamp(1.2rem, 2vw, 1.5rem);
     line-height: 1.2;
     overflow-wrap: anywhere;
 }
 
-.home-page :is(.target-card, .skill-card, .process-card) p {
+.home-page .skill-card p {
     color: var(--pf-muted);
     font-size: 1rem;
     line-height: 1.65;
 }
 
 .home-page .skill-label,
-.home-page .process-number,
 .code-page .code-step-number {
     background: var(--pf-accent);
     color: var(--pf-ink);

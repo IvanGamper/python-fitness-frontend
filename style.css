@@ -5,13 +5,12 @@
 4. Sections
 5. About
 6. Skills
-7. Ablauf
-8. Angebot
-9. Proof
-10. Kontakt
-11. Footer
-12. Cookie-Banner
-13. Responsive Regeln
+7. Angebot
+8. Proof
+9. Kontakt
+10. Footer
+11. Cookie-Banner
+12. Responsive Regeln
 
 =========================
    ALLGEMEINE EINSTELLUNGEN
@@ -75,26 +74,6 @@ a {
     max-width: 850px;
 }
 
-.hero-headline-box {
-    box-sizing: border-box;
-    width: min(100%, 380px);
-    padding: clamp(0.8rem, 1.4vw, 1rem);
-    background: #c8dd72;
-    color: #111;
-    text-align: left;
-}
-
-.hero-headline-box .eyebrow {
-    margin: 0 0 0.9rem;
-    color: #303820;
-}
-
-.hero .hero-headline-box h1 {
-    margin: 0;
-    color: #111;
-    font-size: clamp(1.8rem, 2.7vw, 2.55rem);
-}
-
 .hero-content > .primary-button {
     margin-top: 1.5rem;
 }
@@ -134,16 +113,6 @@ a {
     background: var(--sage);
 }
 
-/* =========================
-   FÜR WEN?
-========================= */
-
-.for-whom {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 6rem 2rem;
-}
-
 .section-intro {
     max-width: 650px;
     margin-bottom: 3rem;
@@ -159,51 +128,6 @@ a {
     color: #555;
     line-height: 1.6;
 }
-
-.target-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
-.target-card {
-    background: #fffdf8;
-    border: 1px solid #dedbd2;
-    border-radius: 14px;
-    padding: 2rem;
-    transition: transform 0.3s ease;
-}
-
-.target-card:hover {
-    transform: translate(-5px);
-}
-
-.card-number {
-    display: block;
-    color: #536b38;
-    font-weight: bold;
-    margin-bottom: 1rem;
-}
-
-.target-card h3 {
-    margin: 0 0 1rem;
-    font-size: 1.3rem;
-}
-
-.target-card p {
-    color: #555;
-    line-height: 1.6;
-    margin: 0;
-}
-
-/* MOBILE */
-
-@media (max-width: 800px) {
-    .target-cards {
-        grid-template-columns: 1fr;
-    }
-}
-
 
 main {
     padding: 0;
@@ -536,81 +460,6 @@ button {
 }
 
 
-.process-section {
-    background: #e9e2d2;
-    padding: 7rem 2rem;
-}
-
-.process-section .section-intro {
-    max-width: 720px;
-    margin: 0 auto 3rem;
-}
-
-.process-section .eyebrow {
-    color: #536b38;
-}
-
-.process-section h2 {
-    color: #292824;
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    line-height: 1.1;
-    margin: 1rem 0 0;
-}
-
-.process-grid {
-    max-width: 960px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.2rem;
-}
-
-.process-card {
-    background: #fffdf8;
-    border-radius: 15px;
-    padding: 1.7rem;
-    min-height: 220px;
-    box-sizing: border-box;
-}
-
-.process-number {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    background: #292824;
-    color: white;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    font-weight: bold;
-    margin-bottom: 1rem;
-}
-
-.process-card h3 {
-    color: #302e2a;
-    font-size: 1.35rem;
-    line-height: 1.2;
-    margin: 0 0 0.8rem;
-}
-
-.process-card p {
-    color: #68645c;
-    line-height: 1.6;
-    margin: 0;
-}
-
-@media (max-width: 800px) {
-    .process-grid {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-    }
-
-    .process-card {
-        min-height: auto;
-    }
-}
-
 .offer-section {
     background: #f4f1eb;
     padding: 7rem 2rem;
@@ -734,42 +583,8 @@ button {
     color: white;
 }
 
-.coming-soon {
-    max-width: 860px;
-    margin: 1.2rem auto 0;
-    padding: 1.8rem 1.5rem;
-    border: 1px dashed #c9c2b5;
-    border-radius: 15px;
-}
-
-.coming-label {
-    color: #b48a56;
-    font-size: 0.7rem;
-    font-weight: bold;
-    letter-spacing: 0.15rem;
-    margin: 0 0 1.5rem;
-}
-
-.coming-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-}
-
-.coming-grid h3 {
-    color: #292824;
-    font-size: 1rem;
-    margin: 0 0 0.4rem;
-}
-
-.coming-grid p {
-    color: #8a857b;
-    margin: 0;
-}
-
 @media (max-width: 700px) {
-    .offer-main-grid,
-    .coming-grid {
+    .offer-main-grid {
         grid-template-columns: 1fr;
     }
 
@@ -813,55 +628,6 @@ button {
     line-height: 1.6;
 }
 
-/* Drei Video-Platzhalter */
-
-.reels-grid {
-    max-width: 860px;
-    margin: 0 auto;
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-}
-
-.reel-placeholder {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    box-sizing: border-box;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 1rem;
-
-    border: 2px dashed #c9c2b5;
-    border-radius: 14px;
-
-    background:
-        repeating-linear-gradient(
-            135deg,
-            #eee8dc,
-            #eee8dc 12px,
-            #e8e1d4 12px,
-            #e8e1d4 24px
-        );
-
-    color: #536b38;
-}
-
-.reel-placeholder strong {
-    font-size: 0.95rem;
-}
-
-.reel-placeholder span {
-    margin-top: 0.8rem;
-    color: #999286;
-    font-size: 0.8rem;
-}
-
 /* Instagram Button */
 
 .instagram-button {
@@ -890,11 +656,6 @@ button {
 
     .proof-section {
         padding: 5rem 1.5rem;
-    }
-
-    .reels-grid {
-        grid-template-columns: 1fr;
-        max-width: 320px;
     }
 
 }
@@ -1149,11 +910,6 @@ section.contact-section {
         line-height: 1.02;
     }
 
-    .for-whom {
-        max-width: 1160px;
-        padding: 7rem 2.5rem;
-    }
-
     .layout {
         max-width: 1200px;
         gap: 4rem;
@@ -1171,9 +927,7 @@ section.contact-section {
         padding: 1.5rem;
     }
 
-    .offer-main-grid,
-    .coming-soon,
-    .reels-grid {
+    .offer-main-grid {
         max-width: 960px;
     }
 }
@@ -1218,10 +972,8 @@ section.contact-section {
 
 /* Alle großen Inhaltsbereiche beginnen mit derselben Höhe und demselben
    vertikalen Abstand. Längerer Inhalt darf den Bereich bei Bedarf erweitern. */
-.for-whom,
 .skills-section,
 .layout,
-.process-section,
 .offer-section,
 .proof-section,
 section.contact-section,
@@ -1231,19 +983,12 @@ body > section:not([class]) {
     padding-bottom: clamp(4.5rem, 7vw, 7rem);
 }
 
-/* Bei den beiden begrenzten Containern wird die Farbe bis an den Rand des
-   Browserfensters fortgeführt. */
-.for-whom,
+/* Die Hintergrundfarbe des Layout-Abschnitts reicht bis zum Fensterrand. */
 .layout {
     box-shadow: 0 0 0 100vmax var(--section-color);
     clip-path: inset(0 -100vmax);
 }
 
-.for-whom {
-    --section-color: #f7ede0;
-    background: var(--section-color);
-    margin: 0 auto;
-}
 
 .skills-section {
     background: #e4efe5;
@@ -1264,10 +1009,6 @@ body > section:not([class]) {
     padding-bottom: 0;
 }
 
-.process-section {
-    background: #f4e2d4;
-}
-
 .offer-section {
     background: #e1eef1;
 }
@@ -1286,21 +1027,13 @@ body > section:not([class]) {
     padding-right: max(2rem, calc((100% - 960px) / 2));
 }
 
-/* Gleichmäßige Kartenhöhen innerhalb eines Bereichs. */
-.target-card,
-.process-card {
-    min-height: 250px;
-}
-
 .skill-card {
     min-height: 170px;
 }
 
 @media (max-width: 900px) {
-    .for-whom,
     .skills-section,
     .layout,
-    .process-section,
     .offer-section,
     .proof-section,
     section.contact-section,
