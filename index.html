@@ -11,7 +11,7 @@
     <title>Python Fitness</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css?v=20261206-1">
-    <link rel="stylesheet" href="design.css?v=home-video-11">
+    <link rel="stylesheet" href="design.css?v=erholungscheck-1">
 </head>
 <body class="home-page site-page">
 
@@ -133,6 +133,68 @@
 </header>
 
 <main>
+<section id="erholungscheck" class="recovery-check" aria-labelledby="recovery-check-title">
+    <div class="recovery-check-card">
+        <h2 id="recovery-check-title">Erholst du dich genug vom Training?</h2>
+        <p>Fünf kurze Fragen zu Leistung, Müdigkeit, Schlaf und Trainingsbelastung.</p>
+
+        <details>
+            <summary>Erholungscheck öffnen</summary>
+            <form id="recovery-check-form" class="recovery-check-form" autocomplete="off" hidden>
+                <p>Denk bei deinen Antworten an die letzten zwei Wochen.</p>
+
+                <fieldset>
+                    <legend>Hast du in vergleichbaren Einheiten wiederholt weniger geleistet als sonst?</legend>
+                    <label><input type="radio" name="leistung" value="ja" required> Ja</label>
+                    <label><input type="radio" name="leistung" value="nein"> Nein</label>
+                    <label><input type="radio" name="leistung" value="unsicher"> Unsicher</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Warst du ungewöhnlich müde, auch nach einem Ruhetag oder einer leichteren Einheit?</legend>
+                    <label><input type="radio" name="muedigkeit" value="ja" required> Ja</label>
+                    <label><input type="radio" name="muedigkeit" value="nein"> Nein</label>
+                    <label><input type="radio" name="muedigkeit" value="unsicher"> Unsicher</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Hast du häufiger schlechter geschlafen als sonst?</legend>
+                    <label><input type="radio" name="schlaf" value="ja" required> Ja</label>
+                    <label><input type="radio" name="schlaf" value="nein"> Nein</label>
+                    <label><input type="radio" name="schlaf" value="unsicher"> Unsicher</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Haben sich deine Muskeln nach üblichen Einheiten länger schwer angefühlt als sonst?</legend>
+                    <label><input type="radio" name="erholung" value="ja" required> Ja</label>
+                    <label><input type="radio" name="erholung" value="nein"> Nein</label>
+                    <label><input type="radio" name="erholung" value="unsicher"> Unsicher</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Hast du dein Training gesteigert, ohne dir mehr Erholung einzuplanen?</legend>
+                    <label><input type="radio" name="belastung" value="ja" required> Ja</label>
+                    <label><input type="radio" name="belastung" value="nein"> Nein</label>
+                    <label><input type="radio" name="belastung" value="unsicher"> Unsicher</label>
+                </fieldset>
+
+                <button type="submit">Antworten auswerten</button>
+                <div id="recovery-check-result" class="recovery-check-result" role="region"
+                     aria-labelledby="recovery-result-title" aria-describedby="recovery-result-text"
+                     tabindex="-1" hidden>
+                    <h3 id="recovery-result-title"></h3>
+                    <p id="recovery-result-text"></p>
+                </div>
+                <p class="recovery-check-note">Die Auswertung läuft direkt in deinem Browser. Das Ergebnis dient der
+                    Orientierung. Ein Übertrainingssyndrom erfordert eine ärztliche Abklärung.
+                    <a href="https://doi.org/10.1080/17461391.2012.730061">Fachlicher Hintergrund (ECSS und ACSM)</a>
+                </p>
+            </form>
+            <noscript><p>Für die Auswertung im Browser muss JavaScript aktiviert sein.</p></noscript>
+        </details>
+    </div>
+</section>
+
 <section id="ueber-ivan" class="about">
     <div class="about-text">
         <p class="eyebrow">Über mich</p>
@@ -327,6 +389,7 @@
 </footer>
 
 <script src="script.js?v=home-video-1"></script>
+<script src="recovery-check.js?v=1"></script>
 
 
 <script src="cookie-consent.js?v=20261105-1"></script>

@@ -17,165 +17,179 @@ function blendeSanftEin(element) {
     );
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    // Seitliches Menü
+function initialisiereNavigation() {
     const toggle = document.getElementById("nav-toggle");
     const panel = document.getElementById("nav-panel");
+    if (!toggle || !panel) return;
+
     const closeMenu = document.getElementById("nav-close");
     const backdrop = document.getElementById("nav-backdrop");
 
-    if (toggle && panel) {
-        const desktopMenu = window.matchMedia("(min-width: 1280px)");
-        const workoutMenu = panel.querySelector(".workout-nav");
+    const desktopMenu = window.matchMedia("(min-width: 1280px)");
+    const workoutMenu = panel.querySelector(".workout-nav");
 
-        const setMenuState = (isOpen) => {
-            panel.classList.toggle("open", isOpen);
-            document.body.classList.toggle("menu-open", isOpen);
-            toggle.setAttribute("aria-expanded", String(isOpen));
-            toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
-            backdrop?.classList.toggle("open", isOpen);
-            if (!isOpen && workoutMenu) workoutMenu.open = false;
-        };
+    const setMenuState = (isOpen) => {
+        panel.classList.toggle("open", isOpen);
+        document.body.classList.toggle("menu-open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+        backdrop?.classList.toggle("open", isOpen);
+        if (!isOpen && workoutMenu) workoutMenu.open = false;
+    };
 
-        toggle.addEventListener("click", () => {
-            setMenuState(!panel.classList.contains("open"));
-        });
+    toggle.addEventListener("click", () => {
+        setMenuState(!panel.classList.contains("open"));
+    });
 
-        closeMenu?.addEventListener("click", () => setMenuState(false));
-        backdrop?.addEventListener("click", () => setMenuState(false));
+    const schliesseMenue = () => setMenuState(false);
+    closeMenu?.addEventListener("click", schliesseMenue);
+    backdrop?.addEventListener("click", schliesseMenue);
 
-        desktopMenu.addEventListener("change", (event) => {
-            if (event.matches) setMenuState(false);
-        });
+    desktopMenu.addEventListener("change", (event) => {
+        if (event.matches) schliesseMenue();
+    });
 
-        panel.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => setMenuState(false));
-        });
+    panel.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", schliesseMenue);
+    });
 
-        document.addEventListener("click", (event) => {
-            if (workoutMenu?.open && !workoutMenu.contains(event.target)) {
-                workoutMenu.open = false;
-            }
-        });
+    document.addEventListener("click", (event) => {
+        if (workoutMenu?.open && !workoutMenu.contains(event.target)) {
+            workoutMenu.open = false;
+        }
+    });
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") {
-                if (workoutMenu?.open) {
-                    workoutMenu.open = false;
-                    workoutMenu.querySelector("summary").focus();
-                    return;
-                }
-                setMenuState(false);
-            }
-        });
-    }
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
 
-    // About-Bilder und Video beim ersten Scrollen in den sichtbaren Bereich einblenden.
+        if (workoutMenu?.open) {
+            workoutMenu.open = false;
+            workoutMenu.querySelector("summary").focus();
+            return;
+        }
+        schliesseMenue();
+    });
+}
+
+function initialisiereAboutAnimation() {
     const aboutMedien = document.querySelectorAll(".about-page .about-media");
-    if (aboutMedien.length && bewegungErlaubt.matches && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((eintraege) => {
-            eintraege.forEach((eintrag) => {
-                if (eintrag.isIntersecting) {
-                    blendeSanftEin(eintrag.target);
-                    observer.unobserve(eintrag.target);
-                }
-            });
-        });
-        aboutMedien.forEach((medium) => observer.observe(medium));
-    }
+    if (!aboutMedien.length || !bewegungErlaubt.matches || !("IntersectionObserver" in window)) return;
 
+    const observer = new IntersectionObserver((eintraege) => {
+        eintraege.forEach((eintrag) => {
+            if (!eintrag.isIntersecting) return;
+
+            blendeSanftEin(eintrag.target);
+            observer.unobserve(eintrag.target);
+        });
+    });
+    aboutMedien.forEach((medium) => observer.observe(medium));
+}
+
+function initialisiereHintergrundvideo() {
     const hintergrundVideo = document.getElementById("home-background-video");
     const videoSchalter = document.getElementById("home-video-toggle");
 
-    if (hintergrundVideo && videoSchalter) {
-        let manuellPausiert = false;
+    if (!hintergrundVideo || !videoSchalter) return;
 
-        const aktualisiereVideoSchalter = () => {
-            videoSchalter.textContent = hintergrundVideo.paused
-                ? "Hintergrundvideo abspielen"
-                : "Hintergrundvideo pausieren";
-        };
+    let manuellPausiert = false;
 
-        const spieleHintergrundVideo = () => {
-            hintergrundVideo.hidden = false;
-            hintergrundVideo.src ||= hintergrundVideo.dataset.source;
-            hintergrundVideo.play().catch(() => {
-                if (hintergrundVideo.paused) hintergrundVideo.hidden = true;
-            });
-        };
+    const aktualisiereVideoSchalter = () => {
+        videoSchalter.textContent = hintergrundVideo.paused
+            ? "Hintergrundvideo abspielen"
+            : "Hintergrundvideo pausieren";
+    };
 
-        const aktualisiereBewegung = () => {
-            videoSchalter.hidden = !bewegungErlaubt.matches || Boolean(hintergrundVideo.error);
-            if (!bewegungErlaubt.matches) {
-                hintergrundVideo.pause();
-                hintergrundVideo.hidden = true;
-            } else if (!manuellPausiert && !hintergrundVideo.error) {
-                spieleHintergrundVideo();
-            }
-        };
-
-        videoSchalter.addEventListener("click", () => {
-            manuellPausiert = !hintergrundVideo.paused;
-            if (manuellPausiert) {
-                hintergrundVideo.pause();
-            } else {
-                spieleHintergrundVideo();
-            }
+    const spieleHintergrundVideo = () => {
+        hintergrundVideo.hidden = false;
+        hintergrundVideo.src ||= hintergrundVideo.dataset.source;
+        hintergrundVideo.play().catch(() => {
+            if (hintergrundVideo.paused) hintergrundVideo.hidden = true;
         });
-        hintergrundVideo.addEventListener("play", aktualisiereVideoSchalter);
-        hintergrundVideo.addEventListener("pause", aktualisiereVideoSchalter);
-        hintergrundVideo.addEventListener("error", () => {
+    };
+
+    const aktualisiereBewegung = () => {
+        videoSchalter.hidden = !bewegungErlaubt.matches || Boolean(hintergrundVideo.error);
+        if (!bewegungErlaubt.matches) {
+            hintergrundVideo.pause();
             hintergrundVideo.hidden = true;
-            videoSchalter.hidden = true;
-        });
-        bewegungErlaubt.addEventListener("change", aktualisiereBewegung);
-        aktualisiereBewegung();
-    }
+            return;
+        }
 
-    // Anmeldung für den Handstand-Guide
+        if (!manuellPausiert && !hintergrundVideo.error) {
+            spieleHintergrundVideo();
+        }
+    };
+
+    videoSchalter.addEventListener("click", () => {
+        manuellPausiert = !hintergrundVideo.paused;
+        if (manuellPausiert) {
+            hintergrundVideo.pause();
+        } else {
+            spieleHintergrundVideo();
+        }
+    });
+    hintergrundVideo.addEventListener("play", aktualisiereVideoSchalter);
+    hintergrundVideo.addEventListener("pause", aktualisiereVideoSchalter);
+    hintergrundVideo.addEventListener("error", () => {
+        hintergrundVideo.hidden = true;
+        videoSchalter.hidden = true;
+    });
+    bewegungErlaubt.addEventListener("change", aktualisiereBewegung);
+    aktualisiereBewegung();
+}
+
+function initialisiereGuideFormular() {
     const signupForm = document.getElementById("signup-form");
     const emailInput = document.getElementById("email");
     const downloadArea = document.getElementById("download-area");
 
-    if (signupForm && emailInput && downloadArea) {
-        signupForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
+    if (!signupForm || !emailInput || !downloadArea) return;
 
-            const email = emailInput.value.trim();
+    signupForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-            if (!email) return;
+        const email = emailInput.value.trim();
 
-            downloadArea.innerHTML = "Anmeldung läuft...";
+        if (!email) return;
 
-            try {
-                const res = await fetch(`${BACKEND_URL}/signup`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email }),
-                });
+        downloadArea.innerHTML = "Anmeldung läuft...";
 
-                if (!res.ok) {
-                    throw new Error("Serverfehler");
-                }
+        try {
+            const response = await fetch(`${BACKEND_URL}/signup`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+            });
 
-                downloadArea.innerHTML = `
-                    <p style="color: green; font-weight: bold;">
-                    Danke für deine Anmeldung!
-                    Du erhältst in Kürze eine E-Mail mit dem Download-Link.
-                    </p>
-                `;
-
-                signupForm.reset();
-
-            } catch (err) {
-                downloadArea.innerHTML = `
-                    <p style="color: red;">
-                    Es gab ein Problem mit deiner Anmeldung.
-                    Bitte versuche es später erneut.
-                    </p>
-                `;
-                console.error(err);
+            if (!response.ok) {
+                throw new Error("Serverfehler");
             }
-        });
-    }
+
+            downloadArea.innerHTML = `
+                <p style="color: green; font-weight: bold;">
+                Danke für deine Anmeldung!
+                Du erhältst in Kürze eine E-Mail mit dem Download-Link.
+                </p>
+            `;
+
+            signupForm.reset();
+
+        } catch (error) {
+            downloadArea.innerHTML = `
+                <p style="color: red;">
+                Es gab ein Problem mit deiner Anmeldung.
+                Bitte versuche es später erneut.
+                </p>
+            `;
+            console.error(error);
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    initialisiereNavigation();
+    initialisiereAboutAnimation();
+    initialisiereHintergrundvideo();
+    initialisiereGuideFormular();
 });

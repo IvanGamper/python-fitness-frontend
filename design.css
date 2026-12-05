@@ -485,6 +485,95 @@ body.home-page {
     scroll-margin-top: var(--pf-nav-height);
 }
 
+.home-page main > .recovery-check {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.recovery-check-card {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    border: 1px solid var(--pf-line);
+    border-inline-start: 4px solid var(--pf-accent);
+    border-radius: 8px;
+    background: var(--pf-paper);
+}
+
+.recovery-check-card h2 {
+    margin: 0 0 0.4rem;
+    font: 740 clamp(1.5rem, 3vw, 2.25rem) / 1.2 system-ui, sans-serif;
+}
+
+.recovery-check-card p {
+    margin: 0;
+    color: var(--pf-muted);
+}
+
+.recovery-check-card summary {
+    width: fit-content;
+    margin-top: 1rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 6px;
+    background: var(--pf-soft);
+    color: var(--pf-ink);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.recovery-check-card summary::marker {
+    color: var(--pf-link);
+}
+
+.recovery-check-form:not([hidden]) {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.recovery-check-form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--pf-line);
+}
+
+.recovery-check-form legend {
+    padding: 0;
+    font-weight: 650;
+}
+
+.recovery-check-form label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.35rem;
+    margin-inline-end: 0.9rem;
+    cursor: pointer;
+}
+
+.recovery-check-form input[type="radio"] {
+    margin: 0;
+    accent-color: var(--pf-link);
+}
+
+.recovery-check-result {
+    padding: 1rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 6px;
+    background: var(--pf-soft);
+    scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
+}
+
+.recovery-check-result h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+}
+
+.recovery-check-note {
+    font-size: 0.875rem;
+}
+
 .home-page :is(.skills-section, .contact-section) {
     background: var(--pf-soft);
     background: color-mix(in srgb, var(--pf-soft) 90%, transparent);
