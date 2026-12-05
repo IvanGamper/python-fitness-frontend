@@ -32,7 +32,8 @@ function initialisiereErholungscheck() {
     const ergebnis = document.getElementById("recovery-check-result");
     const titel = document.getElementById("recovery-result-title");
     const hinweis = document.getElementById("recovery-result-text");
-    if (!formular || !ergebnis || !titel || !hinweis) return;
+    const fortschritt = document.getElementById("recovery-check-progress");
+    if (!formular || !ergebnis || !titel || !hinweis || !fortschritt) return;
 
     formular.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -44,7 +45,10 @@ function initialisiereErholungscheck() {
         ergebnis.focus();
     });
 
+    const anzahlFragen = formular.querySelectorAll("fieldset").length;
     formular.addEventListener("change", () => {
+        const beantwortet = formular.querySelectorAll('input[type="radio"]:checked').length;
+        fortschritt.textContent = `${beantwortet} von ${anzahlFragen} Fragen beantwortet`;
         ergebnis.hidden = true;
     });
 
