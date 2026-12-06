@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plane dein Training in Pump &amp; Pause und sammle in sieben Tagen zehn Trainingspunkte.">
+    <title>Pump &amp; Pause – Python Fitness</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../design.css?v=workout-nav-1">
+    <link rel="stylesheet" href="pump-pause.css">
+    <script src="pump-pause.js" defer></script>
+</head>
+<body class="content-page site-page pump-page">
+<nav class="hero-nav site-nav" aria-label="Hauptnavigation">
+    <a class="nav-brand" href="../index.html#top" aria-label="Python Fitness Startseite">
+        PYTHON FITNESS
+    </a>
+
+    <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Menü öffnen"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>MENÜ</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Menü schließen">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/index.html">Programme</a>
+            <a href="../coaching/index.html">Coaching</a>
+            <a href="../about/index.html" lang="en">About</a>
+            <details class="workout-nav">
+                <summary>Workout</summary>
+                <div class="workout-submenu">
+                    <a href="index.html" lang="en">Workout of the Day</a>
+                    <a href="../code/index.html">Workout Generator</a>
+                    <a href="uebungen.html">Übungsbibliothek</a>
+                    <a href="pump-pause.html" aria-current="page">Pump &amp; Pause</a>
+                </div>
+            </details>
+            <a href="../blog/index.html">Blog</a>
+        </div>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness auf Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness auf YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+<div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+<main class="pump-main">
+    <header class="pump-intro">
+        <h1>Pump &amp; Pause</h1>
+        <p>Sammle in sieben Tagen zehn Trainingspunkte. Teile dir Training, Essen und Schlaf so ein, dass dir die Energie reicht.</p>
+    </header>
+
+    <div class="pump-board" data-pump-game>
+        <div class="pump-play-area">
+            <div class="pump-day-row">
+                <strong data-game-day>Tag 1 von 7</strong>
+                <span><span data-game-actions-left>3</span> Aktionen übrig</span>
+            </div>
+
+            <div class="pump-scene" data-game-scene data-action="start" aria-hidden="true">
+                <div class="pump-athlete">
+                    <span class="pump-athlete-leg pump-athlete-leg-left"></span>
+                    <span class="pump-athlete-leg pump-athlete-leg-right"></span>
+                    <span class="pump-athlete-arm pump-athlete-arm-left"></span>
+                    <span class="pump-athlete-arm pump-athlete-arm-right"></span>
+                    <span class="pump-athlete-torso"></span>
+                    <span class="pump-athlete-head"></span>
+                </div>
+                <span class="pump-scene-caption" data-game-scene-caption>Bereit fürs Training</span>
+            </div>
+
+            <p class="pump-status" data-game-status role="status">Sammle 10 Trainingspunkte in 7 Tagen.</p>
+        </div>
+
+        <div class="pump-panel">
+            <div class="pump-stats">
+                <div class="pump-stat">
+                    <div class="pump-stat-label">
+                        <span id="pump-energy-label">Energie</span>
+                        <span data-game-energy>100 / 100</span>
+                    </div>
+                    <progress class="pump-meter-energy" data-game-energy-meter value="100" max="100"
+                              aria-labelledby="pump-energy-label"></progress>
+                </div>
+
+                <div class="pump-stat">
+                    <div class="pump-stat-label">
+                        <span id="pump-hunger-label">Hunger</span>
+                        <span data-game-hunger>20 / 100</span>
+                    </div>
+                    <progress class="pump-meter-hunger" data-game-hunger-meter value="20" max="100"
+                              aria-labelledby="pump-hunger-label"></progress>
+                </div>
+
+                <div class="pump-stat">
+                    <div class="pump-stat-label">
+                        <span id="pump-points-label">Trainingspunkte</span>
+                        <span data-game-points>0 / 10</span>
+                    </div>
+                    <progress class="pump-meter-points" data-game-points-meter value="0" max="10"
+                              aria-labelledby="pump-points-label"></progress>
+                </div>
+            </div>
+
+            <div class="pump-actions">
+                <button type="button" data-game-action="pumpen" disabled>Pumpen</button>
+                <button type="button" data-game-action="essen" disabled>Essen</button>
+                <button type="button" data-game-action="schlafen" disabled>Schlafen</button>
+            </div>
+            <button type="button" class="pump-reset" data-game-action="neustart" disabled>Neu starten</button>
+            <noscript><p class="pump-status">Aktiviere JavaScript, um zu spielen.</p></noscript>
+        </div>
+    </div>
+
+    <details class="pump-rules">
+        <summary>Spielregeln</summary>
+        <ul>
+            <li>Pumpen kostet 25 Energie, erhöht den Hunger um 20 und bringt einen Trainingspunkt. Du brauchst mindestens 25 Energie und höchstens 75 Hunger.</li>
+            <li>Essen senkt deinen Hunger um bis zu 40 Punkte.</li>
+            <li>Du kannst pro Tag insgesamt dreimal pumpen oder essen. Schlafen ist jederzeit möglich und startet mit bis zu 55 zusätzlicher Energie und 15 mehr Hunger den nächsten Tag.</li>
+            <li>Am siebten Tag schließt du die Woche ab. Mit mindestens zehn Trainingspunkten gewinnst du.</li>
+        </ul>
+    </details>
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="../index.html">Python Fitness</a></h2>
+            <p>Personal Training &amp; Mobility<br>Vor Ort, outdoor und online</p>
+            <p>Bruchsal und Raum Karlsruhe</p>
+        </div>
+
+        <div>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="../programme/index.html">Programme</a></li>
+                <li><a href="../coaching/index.html">Coaching</a></li>
+                <li><a href="../about/index.html" lang="en">About</a></li>
+                <li><a href="../blog/index.html">Blog</a></li>
+                <li><a href="../index.html#newsletter">Handstand-Guide</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Kontakt</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=Hallo%20Ivan%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch."
+                       target="_blank" rel="noopener noreferrer">Erstgespräch per WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../datenschutz.html">Datenschutz</a>
+        <p>Kein Ersatz für medizinische Beratung.</p>
+    </div>
+</footer>
+<script src="../script.js?v=workout-nav-1"></script>
+</body>
+</html>
