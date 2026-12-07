@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../design.css?v=workout-nav-1">
-    <link rel="stylesheet" href="blog.css?v=armrotation-1">
+    <link rel="stylesheet" href="blog.css?v=vorschau-1">
 </head>
 <body class="content-page site-page blog-page">
 
@@ -85,56 +85,67 @@
 </header>
 
 <main class="blog-main">
-    <section class="blog-posts" id="artikel" aria-labelledby="blog-posts-title" data-blog-slider>
-        <div class="blog-posts-toolbar">
-            <h2 id="blog-posts-title">Meine Artikel</h2>
-            <div class="blog-slider-controls" hidden>
-                <button type="button" data-blog-previous aria-label="Vorheriger Artikel" aria-controls="blog-stories">←</button>
-                <span data-blog-position role="status"></span>
-                <button type="button" data-blog-next aria-label="Nächster Artikel" aria-controls="blog-stories">→</button>
-            </div>
-        </div>
+    <section class="blog-posts" id="artikel" aria-labelledby="blog-posts-title">
+        <h2 id="blog-posts-title">Meine Artikel</h2>
 
-        <div class="blog-stories" id="blog-stories">
-            <article class="blog-story" data-blog-slide>
-                <div class="blog-story-image rotation-stage rotation-teaser" aria-hidden="true">
-                    <div class="rotation-bones">
-                        <span class="rotation-bone rotation-ulna"></span>
-                        <span class="rotation-bone rotation-radius"></span>
+        <div class="blog-stories">
+            <article class="blog-entry" id="schulter-routine" aria-labelledby="schulter-routine-titel">
+                <a class="blog-entry-link" href="Schulter-routine.html" aria-labelledby="schulter-routine-titel">
+                    <img class="blog-entry-image" src="../images/Screenshot%202026-11-22%20004153.png" alt=""
+                         width="480" height="405" loading="lazy" decoding="async">
+                    <div class="blog-entry-copy">
+                        <h3 class="blog-entry-title" id="schulter-routine-titel">Schulter Routine</h3>
+                        <p>Eine Zusammenstellung meiner Schulterübungen für Rehabilitation und Prävention.</p>
                     </div>
-                </div>
-                <div class="blog-story-copy">
-                    <h3 id="blog-story-rotation">Pronation, Supination und Schulterrotation</h3>
-                    <p>Wo sich der Arm dreht, welche Muskeln dabei arbeiten und wie Speiche und Elle sich zueinander bewegen.</p>
-                    <a class="blog-cta" href="pronation-supination-schulterrotation.html"
-                       aria-describedby="blog-story-rotation">Artikel lesen <span aria-hidden="true">→</span></a>
-                </div>
+                </a>
             </article>
 
-            <article class="blog-story" data-blog-slide>
-                <div class="blog-story-image">
-                    <img src="../images/Frontsplit.jpg" alt="Ivan im Front Split mit einem Bein vorn und einem Bein hinten"
+            <article class="blog-entry" id="pronation-supination-schulterrotation" aria-labelledby="pronation-supination-schulterrotation-titel">
+                <a class="blog-entry-link" href="pronation-supination-schulterrotation.html" aria-labelledby="pronation-supination-schulterrotation-titel">
+                    <div class="blog-entry-image rotation-stage" aria-hidden="true">
+                        <div class="rotation-bones">
+                            <span class="rotation-bone rotation-ulna"></span>
+                            <span class="rotation-bone rotation-radius"></span>
+                        </div>
+                    </div>
+                    <div class="blog-entry-copy">
+                        <h3 class="blog-entry-title" id="pronation-supination-schulterrotation-titel">Pronation, Supination und Schulterrotation</h3>
+                        <p>Wo sich der Arm dreht, welche Muskeln dabei arbeiten und wie sich Speiche und Elle bewegen.</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="blog-entry" id="front-split-middle-split-standing-backbend-squat" aria-labelledby="front-split-middle-split-standing-backbend-squat-titel">
+                <a class="blog-entry-link" href="front-split-middle-split-standing-backbend-squat.html" aria-labelledby="front-split-middle-split-standing-backbend-squat-titel">
+                    <img class="blog-entry-image" src="../images/Frontsplit.jpg" alt=""
                          width="2048" height="1538" loading="lazy" decoding="async">
-                </div>
-                <div class="blog-story-copy">
-                    <h3 id="blog-story-flexibility">Front Split, Middle Split, Standing Backbend und Squat</h3>
-                    <p>Worauf ich beim Spagat, bei der Rückbeuge und in der tiefen Hocke achte. Mit sechs Fotos aus meinem Training.</p>
-                    <a class="blog-cta" href="front-split-middle-split-standing-backbend-squat.html"
-                       aria-describedby="blog-story-flexibility">Artikel lesen <span aria-hidden="true">→</span></a>
-                </div>
+                    <div class="blog-entry-copy">
+                        <h3 class="blog-entry-title" id="front-split-middle-split-standing-backbend-squat-titel">Front Split, Middle Split, Standing Backbend und Squat</h3>
+                        <p>Worauf ich beim Spagat, bei der Rückbeuge und in der tiefen Hocke achte. Mit Fotos aus meinem Training.</p>
+                    </div>
+                </a>
             </article>
 
-            <article class="blog-story blog-story-strength" data-blog-slide>
-                <div class="blog-story-image">
-                    <img src="../images/lv_0_20260531111602.jpg" alt="Ivan von hinten beim Krafttraining an einem Gerät"
+            <article class="blog-entry" id="bodyrebuilding-teil-1" aria-labelledby="bodyrebuilding-teil-1-titel">
+                <a class="blog-entry-link" href="bodyrebuilding-teil-1.html" aria-labelledby="bodyrebuilding-teil-1-titel">
+                    <img class="blog-entry-image" src="../images/lv_0_20260531111602.jpg" alt=""
                          width="886" height="1920" loading="lazy" decoding="async">
-                </div>
-                <div class="blog-story-copy">
-                    <h3 id="blog-story-bodyrebuilding">Bodyrebuilding – Teil 1: Warum Bodybuilding heilen kann</h3>
-                    <p>Über Dysbalancen, Schmerzen und warum richtiges Krafttraining mehr heilt als Stretching.</p>
-                    <a class="blog-cta" href="bodyrebuilding-teil-1.html"
-                       aria-describedby="blog-story-bodyrebuilding">Artikel lesen <span aria-hidden="true">→</span></a>
-                </div>
+                    <div class="blog-entry-copy">
+                        <h3 class="blog-entry-title" id="bodyrebuilding-teil-1-titel">Bodyrebuilding – Teil 1: Warum Bodybuilding heilen kann</h3>
+                        <p>Über Dysbalancen, Schmerzen und meine Erfahrungen mit gezieltem Krafttraining.</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="blog-entry" id="erster-artikel" aria-labelledby="erster-artikel-titel">
+                <a class="blog-entry-link" href="erster-artikel.html" aria-labelledby="erster-artikel-titel">
+                    <img class="blog-entry-image" src="../images/20260510_160407(1).jpg" alt=""
+                         width="1075" height="1251" loading="lazy" decoding="async">
+                    <div class="blog-entry-copy">
+                        <h3 class="blog-entry-title" id="erster-artikel-titel">Warum Python Fitness?</h3>
+                        <p>Wie aus Bewegung, Training und Programmieren Python Fitness entstanden ist.</p>
+                    </div>
+                </a>
             </article>
         </div>
 
@@ -213,6 +224,5 @@
 </footer>
 
 <script src="../script.js?v=workout-nav-1"></script>
-<script src="blog-slider.js"></script>
 </body>
 </html>
