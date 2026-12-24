@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Coaching für Kraft, Mobility und Handstand. Individuelle Trainingspläne und persönliche Begleitung online oder in Bruchsal.">
+    <meta name="description" content="Mobility-Plan, Technik-Check per Video und laufendes Coaching für dein Training. Online oder in Bruchsal.">
     <title>Coaching – Python Fitness</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../design.css?v=workout-nav-1">
-    <link rel="stylesheet" href="coaching.css?v=panorama-1">
+    <link rel="stylesheet" href="coaching.css?v=angebote-1">
 </head>
 <body class="content-page coaching-page site-page">
 
@@ -80,68 +80,70 @@
 <header class="coaching-hero">
     <div class="coaching-hero-copy">
         <p class="coaching-kicker">Online oder in Bruchsal</p>
-        <h1 id="coaching-title">So läuft dein Coaching ab.</h1>
+        <h1>Coaching für Kraft und Mobility</h1>
         <p class="coaching-intro">
             Wir bauen dein Training um deine Ziele und deinen Alltag herum.
             Ob Krafttraining, Mobility oder Handstand, du weißt, woran du arbeitest und warum.
         </p>
+        <a class="coaching-hero-link" href="#angebote">Angebote ansehen</a>
     </div>
 </header>
 
 <main class="coaching-main">
-    <div class="coaching-layout">
-        <section class="coaching-process" aria-labelledby="coaching-title">
-            <ol class="coaching-steps">
-                <li>
-                    <h2>Du erzählst mir, was du vorhast.</h2>
-                    <p>
-                        In der Anfrage nennst du dein Ziel, deine Erfahrung und wie viel Zeit du fürs Training hast.
-                        Im Erstgespräch klären wir offene Fragen. Bei Bedarf schaue ich mir ein kurzes Übungsvideo an.
-                    </p>
-                </li>
-                <li>
-                    <h2>Ich erstelle deinen Trainingsplan.</h2>
-                    <p>
-                        Du bekommst Übungen mit Sätzen, Wiederholungen und Hinweisen zur Technik.
-                        Der Plan richtet sich danach, wie oft, wo und mit welcher Ausstattung du trainierst.
-                    </p>
-                </li>
-                <li>
-                    <h2>Du setzt den Plan um.</h2>
-                    <p>
-                        Mit laufendem Coaching schauen wir uns deine Technik und Fortschritte gemeinsam an.
-                        Ich gebe dir Feedback zu deinen Videos und passe den Plan bei Bedarf an.
-                    </p>
-                </li>
-            </ol>
-        </section>
+    <section id="angebote" class="coaching-packages" aria-labelledby="packages-title">
+        <h2 id="packages-title">Coaching-Angebote</h2>
+        <p class="coaching-package-note">Preise auf Anfrage.</p>
 
-        <section class="coaching-packages" aria-labelledby="packages-title">
-            <h2 id="packages-title">Zwei Coaching-Optionen</h2>
+        <div class="coaching-package-grid">
+            <article class="coaching-package">
+                <h3>Mobility-Plan</h3>
+                <p>Für dich, wenn du am Front Split, Middle Split oder Backbend arbeiten und selbstständig trainieren willst.</p>
+                <ul>
+                    <li>Übungen und Trainingshäufigkeit passend zu deinem Ziel</li>
+                    <li>Einstiegsvarianten und Hinweise zum Steigern</li>
+                </ul>
+                <a class="action-link" href="#anfrage" data-coaching-offer="mobility-plan">Mobility-Plan anfragen</a>
+            </article>
 
             <article class="coaching-package">
-                <h3>Individueller Trainingsplan</h3>
-                <p>Für dich, wenn du einen Plan für dein Ziel möchtest und ihn selbstständig umsetzen willst.</p>
+                <h3>Technik-Check per Video</h3>
+                <p>Du schickst mir ein kurzes Video einer Übung, etwa im Handstand, bei der Kniebeuge oder beim Rudern.</p>
                 <ul>
-                    <li>Übungen und Trainingsumfang passend zu deinem Alltag</li>
-                    <li>Hinweise zur Technik und zum Einstieg</li>
+                    <li>Rückmeldung zu deiner Ausführung</li>
+                    <li>Konkrete Hinweise für die nächste Einheit</li>
                 </ul>
-                <p class="coaching-price">Preis auf Anfrage</p>
-                <a class="action-link" href="#anfrage" data-coaching-offer="trainingsplan">Trainingsplan anfragen</a>
+                <a class="action-link" href="#anfrage" data-coaching-offer="technik-check">Technik-Check anfragen</a>
             </article>
 
             <article class="coaching-package coaching-package-ongoing">
-                <h3>Plan &amp; laufendes Coaching</h3>
-                <p>Für dich, wenn du regelmäßiges Feedback und Unterstützung beim Training möchtest.</p>
+                <h3>Laufendes Coaching</h3>
+                <p>Für dich, wenn du regelmäßig Feedback möchtest und deinen Plan mit mir weiterentwickeln willst.</p>
                 <ul>
-                    <li>Individueller Trainingsplan</li>
-                    <li>Rückmeldung zu Übungsvideos und Anpassungen am Plan</li>
+                    <li>Individueller Plan passend zu deiner Zeit und Ausstattung</li>
+                    <li>Videofeedback und Anpassungen anhand deines Fortschritts</li>
                 </ul>
-                <p class="coaching-price">Preis auf Anfrage</p>
                 <a class="action-link" href="#anfrage" data-coaching-offer="coaching">Coaching anfragen</a>
             </article>
-        </section>
-    </div>
+        </div>
+    </section>
+
+    <section class="coaching-process" aria-labelledby="process-title">
+        <h2 id="process-title">So läuft die Zusammenarbeit ab</h2>
+        <ol class="coaching-steps">
+            <li>
+                <h3>Du beschreibst dein Ziel.</h3>
+                <p>Erzähl mir in der Anfrage, woran du arbeiten willst und wie du bisher trainierst.</p>
+            </li>
+            <li>
+                <h3>Wir klären den Umfang.</h3>
+                <p>Wir besprechen, welche Leistung zu deiner Frage passt und was du dafür brauchst.</p>
+            </li>
+            <li>
+                <h3>Du setzt den nächsten Schritt um.</h3>
+                <p>Du bekommst deinen Plan oder mein Feedback. Beim laufenden Coaching passen wir dein Training gemeinsam an.</p>
+            </li>
+        </ol>
+    </section>
 
     <section class="coaching-fit" aria-labelledby="fit-title">
         <div>
@@ -158,7 +160,7 @@
     <section id="anfrage" class="coaching-inquiry" aria-labelledby="inquiry-title">
         <div class="coaching-inquiry-intro">
             <h2 id="inquiry-title">Erzähl mir von deinem Ziel.</h2>
-            <p>Die erste Anfrage ist kostenlos und unverbindlich. Persönliche Beschwerden besprechen wir im Erstgespräch.</p>
+            <p>Die erste Anfrage ist kostenlos und unverbindlich. Dein Übungsvideo kannst du im WhatsApp-Chat anhängen.</p>
             <a id="coaching-direct" href="https://wa.me/4915754977206" target="_blank" rel="noopener">
                 Direkt per WhatsApp schreiben
             </a>
@@ -170,8 +172,9 @@
                     <label for="coaching-offer">Angebot</label>
                     <select id="coaching-offer" name="angebot">
                         <option value="offen">Ich bin noch offen</option>
-                        <option value="trainingsplan">Individueller Trainingsplan</option>
-                        <option value="coaching">Plan &amp; laufendes Coaching</option>
+                        <option value="mobility-plan">Mobility-Plan</option>
+                        <option value="technik-check">Technik-Check per Video</option>
+                        <option value="coaching">Laufendes Coaching</option>
                     </select>
                 </div>
 

@@ -34,15 +34,20 @@ body.coaching-page {
     padding-block: clamp(1.5rem, 4vw, 3rem);
 }
 
-.coaching-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
+.coaching-page .coaching-main > :is(.coaching-packages, .coaching-process) {
+    margin: 0;
     padding: clamp(1.15rem, 4vw, 2.5rem);
     border: 1px solid var(--pf-line);
     border-radius: 14px;
-    background: rgb(250 249 245 / 92%);
+    background: var(--pf-page);
+}
+
+.coaching-page .coaching-main > .coaching-packages {
+    scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
+}
+
+.coaching-page .coaching-main > .coaching-process {
+    margin-top: clamp(1.25rem, 4vw, 2.75rem);
 }
 
 .coaching-page .coaching-kicker {
@@ -70,7 +75,28 @@ body.coaching-page {
     font-size: 1.1rem;
 }
 
+.coaching-hero-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.75rem;
+    color: var(--pf-accent);
+    font-weight: 750;
+    text-underline-offset: 0.24em;
+}
+
+.coaching-hero-link:hover {
+    color: var(--pf-dark-text);
+}
+
+.coaching-hero-link:focus-visible {
+    outline-color: var(--pf-accent);
+}
+
 .coaching-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
     margin: 0;
     padding-inline-start: 1.6rem;
 }
@@ -85,25 +111,37 @@ body.coaching-page {
     font-weight: 800;
 }
 
-.coaching-page .coaching-steps h2,
-.coaching-page .coaching-packages > h2 {
-    margin: 0 0 0.45rem;
-    color: var(--pf-ink);
-    font-size: clamp(1.15rem, 2vw, 1.4rem);
+.coaching-page :is(.coaching-packages, .coaching-process) > h2 {
+    margin: 0 0 0.55rem;
+}
+
+.coaching-page .coaching-process > h2 {
+    margin-bottom: 1.25rem;
+}
+
+.coaching-steps h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.15rem;
     line-height: 1.25;
-    letter-spacing: -0.02em;
 }
 
 .coaching-steps p {
     margin: 0;
 }
 
-.coaching-packages {
+.coaching-package-note {
+    margin: 0 0 1.25rem;
+}
+
+.coaching-package-grid {
     display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
 }
 
 .coaching-package {
+    display: flex;
+    flex-direction: column;
     padding: clamp(1.2rem, 3vw, 1.75rem);
     border: 1px solid var(--pf-line);
     border-inline-start: 4px solid var(--pf-accent);
@@ -131,10 +169,8 @@ body.coaching-page {
     padding-inline-start: 1.2rem;
 }
 
-.coaching-page .coaching-package .coaching-price {
-    margin-bottom: 0.6rem;
-    color: var(--pf-ink);
-    font-weight: 750;
+.coaching-package .action-link {
+    margin-top: auto;
 }
 
 .coaching-page .coaching-main > :is(.coaching-fit, .coaching-inquiry) {
@@ -246,7 +282,8 @@ body.coaching-page {
 }
 
 @media (max-width: 800px) {
-    .coaching-layout,
+    .coaching-package-grid,
+    .coaching-steps,
     .coaching-page .coaching-main > :is(.coaching-fit, .coaching-inquiry) {
         grid-template-columns: minmax(0, 1fr);
     }

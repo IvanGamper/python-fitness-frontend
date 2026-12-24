@@ -14,10 +14,18 @@
 }
 
 .exercise-library-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
     margin: 0 0 1.25rem;
 }
 
-#weitere-uebungen,
+.exercise-demo-index {
+    margin-top: 1.5rem;
+}
+
+.exercise-library > section > h2,
+.exercise-demo-group,
 .exercise-name-list li {
     scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
 }
@@ -67,6 +75,29 @@
 
 .exercise-squat-photos {
     gap: 0.25rem;
+}
+
+.exercise-demo-group {
+    margin-top: 1.5rem;
+}
+
+.exercise-demo-group h3 {
+    margin: 0 0 0.75rem;
+}
+
+.exercise-demo-list {
+    margin: 0;
+}
+
+.exercise-demo-list dt {
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.exercise-demo-list dd {
+    margin: 0.4rem 0 0;
+    color: var(--pf-muted);
 }
 
 .exercise-card img {

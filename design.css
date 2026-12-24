@@ -254,7 +254,7 @@ body.code-page {
     background: var(--pf-dark-text);
 }
 
-:is(.hero-nav, .home-page .hero, .offer-section) :focus-visible {
+:is(.hero-nav, .home-page .hero, .newsletter-content, .offer-section) :focus-visible {
     outline-color: var(--pf-accent);
 }
 
@@ -346,12 +346,47 @@ body.home-page {
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: clamp(1.35rem, 3vw, 2rem);
+}
+
+.hero-actions a {
+    box-sizing: border-box;
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem 1rem;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.65rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 750;
+    text-align: center;
+    text-decoration: none;
+}
+
+.hero-actions .hero-action-primary {
+    background: var(--pf-accent);
+    color: var(--pf-ink);
+}
+
+.hero-actions .hero-action-primary:hover {
+    background: var(--pf-dark-text);
+}
+
+.hero-actions .hero-action-secondary {
+    border-color: var(--pf-dark-line);
+    background: rgb(10 27 34 / 84%);
+    color: var(--pf-dark-text);
+}
+
+.hero-actions .hero-action-secondary:hover {
+    border-color: var(--pf-accent);
+    background: var(--pf-dark);
 }
 
 .home-video-toggle {
     min-height: 2.75rem;
+    margin-top: 1rem;
     padding: 0.45rem 0.75rem;
     border: 1px solid var(--pf-dark-line);
     border-radius: 6px;
@@ -405,28 +440,32 @@ body.home-page {
     font-size: clamp(1rem, 1.4vw, 1.18rem);
 }
 
-.home-page .newsletter-content {
+.newsletter-content {
     box-sizing: border-box;
-    width: min(100%, 54vw, 34rem);
-    margin: clamp(1.6rem, 4vw, 2.6rem) 0 1.25rem;
-    padding: clamp(1.15rem, 3vw, 1.8rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
     border: 1px solid var(--pf-dark-line);
+    border-inline-start: 4px solid var(--pf-accent);
     border-radius: 10px;
     background: var(--pf-dark-surface);
-    background: color-mix(in srgb, var(--pf-dark-surface) 90%, transparent);
+    color: var(--pf-dark-text);
     text-align: left;
 }
 
-.newsletter-content h2 {
+.newsletter-intro h2 {
     margin: 0 0 0.4rem;
-    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
-    line-height: 1.2;
+    font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
-.home-page .newsletter-content p {
-    margin: 0 0 1rem;
+.newsletter-intro p {
+    max-width: 46ch;
+    margin: 0;
     color: var(--pf-dark-muted);
-    font-size: 1rem;
 }
 
 .signup-fields {
@@ -436,7 +475,6 @@ body.home-page {
     margin-top: 0.35rem;
 }
 
-.hero-secondary,
 .home-page .offer-button,
 .home-page .about-link,
 .code-page .code-demo-link {
@@ -445,12 +483,10 @@ body.home-page {
     text-underline-offset: 0.24em;
 }
 
-.hero-secondary,
 .home-page .offer-button {
     color: var(--pf-accent);
 }
 
-.hero-secondary:hover,
 .home-page .offer-button:hover {
     color: var(--pf-dark-text);
 }
@@ -483,6 +519,11 @@ body.home-page {
 
 .home-page :is(main > section[id], #top, #newsletter, #programme, #kontakt) {
     scroll-margin-top: var(--pf-nav-height);
+}
+
+.home-page main > .newsletter-section {
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    background: var(--pf-soft);
 }
 
 .home-page main > .recovery-check {
@@ -953,8 +994,13 @@ body.home-page {
         text-wrap: initial;
     }
 
-    .home-page .newsletter-content {
-        width: min(100%, 34rem);
+    .hero-actions {
+        flex-direction: column;
+        max-width: 22rem;
+    }
+
+    .newsletter-content {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

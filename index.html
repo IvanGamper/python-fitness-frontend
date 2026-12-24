@@ -11,7 +11,7 @@
     <title>Python Fitness</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css?v=20261206-1">
-    <link rel="stylesheet" href="design.css?v=erholungscheck-1">
+    <link rel="stylesheet" href="design.css?v=startseite-2">
 </head>
 <body class="home-page site-page">
 
@@ -109,10 +109,26 @@
             in Bruchsal und online.
         </p>
 
-        <section id="newsletter" class="newsletter-content" aria-labelledby="guide-title">
+        <div class="hero-actions">
+            <a class="hero-action-primary" href="#angebot">Coaching entdecken</a>
+            <a class="hero-action-secondary" href="code/index.html">Workout erstellen</a>
+        </div>
+
+        <button type="button" class="home-video-toggle" id="home-video-toggle" hidden>
+            Hintergrundvideo abspielen
+        </button>
+    </div>
+</header>
+
+<main>
+<section id="newsletter" class="newsletter-section" aria-labelledby="guide-title">
+    <div class="newsletter-content">
+        <div class="newsletter-intro">
             <h2 id="guide-title">Dein kostenloser Handstand-Guide</h2>
             <p>Das PDF mit Einstiegsübungen bekommst du per E-Mail, dazu den Newsletter mit Trainingstipps.</p>
+        </div>
 
+        <div>
             <form id="signup-form">
                 <label for="email">E-Mail-Adresse</label>
                 <div class="signup-fields">
@@ -122,18 +138,10 @@
             </form>
 
             <div id="download-area" aria-live="polite"></div>
-        </section>
-
-        <div class="hero-actions">
-            <a class="hero-secondary" href="#angebot">Coaching entdecken</a>
-            <button type="button" class="home-video-toggle" id="home-video-toggle" hidden>
-                Hintergrundvideo abspielen
-            </button>
         </div>
     </div>
-</header>
+</section>
 
-<main>
 <section id="erholungscheck" class="recovery-check" aria-labelledby="recovery-check-title">
     <div class="recovery-check-card">
         <h2 id="recovery-check-title">Erholst du dich genug vom Training?</h2>

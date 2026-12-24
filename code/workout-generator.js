@@ -7,9 +7,37 @@ const equipmentNamen = {
     rad: "Ergometer",
 };
 
-const uebungsfotos = new Map([
+const uebungsDemos = new Map([
     ["Kniebeugen", "kniebeuge"],
     ["Tiefe Hocke", "kniebeuge"],
+    ["90/90-Hüftwechsel", "90-90-hueftwechsel"],
+    ["Hüftbeuger-Dehnung im Halbkniestand", "hueftbeuger-dehnung"],
+    ["Beinrückseite im Sitzen dehnen", "beinrueckseite-im-sitzen"],
+    ["Wadendehnung im Schrittstand", "wadendehnung-im-schrittstand"],
+    ["Seitliche Gewichtsverlagerung im breiten Stand", "seitliche-gewichtsverlagerung"],
+    ["Schmetterlingssitz", "schmetterlingssitz"],
+    ["Hüftdehnung im Sitzen (Figure Four)", "figure-four-im-sitzen"],
+    ["Schulterkreise im Stand", "schulterkreise-im-stand"],
+    ["Brustwirbelsäulen-Rotation in Seitenlage", "brustwirbelsaeulen-rotation"],
+    ["Zügig auf der Stelle marschieren", "marschieren-auf-der-stelle"],
+    ["Seitliche Schritte", "seitliche-schritte"],
+    ["Kniebeuge mit Wadenheben", "kniebeuge-mit-wadenheben"],
+    ["Rückwärts-Taps", "rueckwaerts-taps"],
+    ["Vorwärts- und Rückwärtsschritte", "vorwaerts-rueckwaertsschritte"],
+    ["Seitliche Schritte mit Miniband", "seitliche-schritte-mit-miniband"],
+    ["Aufstehen und Hinsetzen", "aufstehen-und-hinsetzen"],
+    ["Radfahren im Wechseltempo", "radfahren-im-wechseltempo"],
+    ["Step Jacks mit Armheben", "step-jacks-mit-armheben"],
+    ["Kettlebell-Kreuzheben", "kettlebell-kreuzheben"],
+    ["Glute Bridge", "glute-bridge"],
+    ["Wadenheben im Stand", "wadenheben-im-stand"],
+    ["Rückwärts-Ausfallschritte", "rueckwaerts-ausfallschritte"],
+    ["Hüftbeuge im Stand", "hueftbeuge-im-stand"],
+    ["Liegestütz an der Wand", "liegestuetz-an-der-wand"],
+    ["Kurzhantel-Rudern", "kurzhantel-rudern"],
+    ["Kurzhantel-Seitheben", "kurzhantel-seitheben"],
+    ["Goblet Squat", "goblet-squat"],
+    ["Rudern am Kabelzug", "rudern-am-kabelzug"],
 ]);
 
 const workoutArten = {
@@ -209,14 +237,16 @@ workoutFormular.addEventListener("submit", (event) => {
         hinweis.textContent = uebung.hinweis;
         listenpunkt.append(name, hinweis);
 
-        const fotoId = uebungsfotos.get(uebung.name);
-        if (fotoId) {
-            const fotoLink = document.createElement("a");
-            fotoLink.href = `../workout/uebungen.html#${fotoId}`;
-            fotoLink.className = "exercise-photo-link";
-            fotoLink.textContent = "Foto ansehen";
-            fotoLink.setAttribute("aria-label", `Foto ansehen: ${uebung.name}`);
-            listenpunkt.append(fotoLink);
+        const demoId = uebungsDemos.get(uebung.name);
+        if (demoId) {
+            const demoLink = document.createElement("a");
+            demoLink.href = `../workout/uebungen.html#${demoId}`;
+            demoLink.className = "exercise-demo-link";
+            demoLink.target = "_blank";
+            demoLink.rel = "noopener";
+            demoLink.textContent = demoId === "kniebeuge" ? "Fotos ansehen" : "Anleitung ansehen";
+            demoLink.setAttribute("aria-label", `${demoLink.textContent}: ${uebung.name} (öffnet in einem neuen Tab)`);
+            listenpunkt.append(demoLink);
         }
         return listenpunkt;
     }));

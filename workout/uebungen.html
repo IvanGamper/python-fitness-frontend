@@ -7,7 +7,7 @@
     <title>Übungsbibliothek – Python Fitness</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../design.css?v=workout-nav-1">
-    <link rel="stylesheet" href="uebungen.css?v=3">
+    <link rel="stylesheet" href="uebungen.css?v=4">
 </head>
 <body class="content-page site-page">
 <nav class="hero-nav site-nav" aria-label="Hauptnavigation">
@@ -78,7 +78,11 @@
 </header>
 
 <main class="exercise-library">
-    <p class="exercise-library-index"><a href="#weitere-uebungen">Zur Übungsliste</a></p>
+    <nav class="exercise-library-index" aria-label="Abschnitte der Übungsbibliothek">
+        <a href="#workout-exercises-title">Übungen im Workout</a>
+        <a href="#skill-exercises-title">Flexibility &amp; Skills</a>
+        <a href="#weitere-uebungen">Weitere Übungen</a>
+    </nav>
     <section aria-labelledby="workout-exercises-title">
         <h2 id="workout-exercises-title">Übungen im Workout</h2>
         <article class="exercise-card" id="kniebeuge" aria-labelledby="kniebeuge-title">
@@ -94,6 +98,142 @@
                 <p><a href="../code/index.html">Zum Workout-Generator</a></p>
             </div>
         </article>
+
+        <nav class="exercise-library-index exercise-demo-index" aria-label="Workout-Übungen nach Trainingsart">
+            <a href="#workout-flexibility">Flexibility</a>
+            <a href="#workout-metcon">Metabolic Conditioning</a>
+            <a href="#workout-pump">Pump</a>
+        </nav>
+
+        <div class="exercise-demo-group" id="workout-flexibility">
+            <h3>Flexibility</h3>
+            <dl class="exercise-grid exercise-demo-list">
+                <div class="exercise-card exercise-card-copy" id="90-90-hueftwechsel" tabindex="-1">
+                    <dt>90/90-Hüftwechsel</dt>
+                    <dd>Setz dich mit gebeugten Knien und beiden Füßen vor dir auf den Boden. Lass beide Knie langsam zu einer Seite sinken, komm zurück zur Mitte und wechsle die Seite. Stütz dich bei Bedarf mit den Händen ab.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="hueftbeuger-dehnung" tabindex="-1">
+                    <dt>Hüftbeuger-Dehnung im Halbkniestand</dt>
+                    <dd>Knie dich mit einem Bein auf eine Matte und stell den anderen Fuß vorn auf. Richte das Becken auf und verlagere es leicht nach vorn, bis du ein sanftes Ziehen an der Vorderseite der hinteren Hüfte spürst.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="beinrueckseite-im-sitzen" tabindex="-1">
+                    <dt>Beinrückseite im Sitzen dehnen</dt>
+                    <dd>Setz dich hin, streck ein Bein nach vorn und beuge das andere bequem. Neig den Oberkörper aus der Hüfte zum ausgestreckten Bein, bis du ein leichtes Ziehen spürst.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="wadendehnung-im-schrittstand" tabindex="-1">
+                    <dt>Wadendehnung im Schrittstand</dt>
+                    <dd>Stell einen Fuß vor den anderen und stütz dich bei Bedarf an einer Wand ab. Beuge das vordere Knie und lass die hintere Ferse mit gestrecktem hinterem Bein am Boden.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="seitliche-gewichtsverlagerung" tabindex="-1">
+                    <dt>Seitliche Gewichtsverlagerung im breiten Stand</dt>
+                    <dd>Stell dich breit hin. Schieb die Hüfte langsam über einen Fuß und beuge das Knie auf dieser Seite. Drück dich zurück in die Mitte und wechsle die Seite.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="schmetterlingssitz" tabindex="-1">
+                    <dt>Schmetterlingssitz</dt>
+                    <dd>Setz dich aufrecht hin und bring die Fußsohlen zusammen. Lass die Knie seitlich sinken. Rück die Füße etwas weiter vom Körper weg, wenn sich die Position so angenehmer anfühlt.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="figure-four-im-sitzen" tabindex="-1">
+                    <dt>Hüftdehnung im Sitzen (Figure Four)</dt>
+                    <dd>Setz dich auf einen stabilen Stuhl und leg einen Knöchel auf den anderen Oberschenkel. Mit aufrechtem Rücken kannst du dich etwas nach vorn neigen. Wechsle dann die Seite.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="schulterkreise-im-stand" tabindex="-1">
+                    <dt>Schulterkreise im Stand</dt>
+                    <dd>Stell dich aufrecht hin und lass die Arme locker hängen. Zieh beide Schultern leicht nach oben, dann nach hinten und wieder nach unten. Wechsle nach ein paar Kreisen die Richtung.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="brustwirbelsaeulen-rotation" tabindex="-1">
+                    <dt>Brustwirbelsäulen-Rotation in Seitenlage</dt>
+                    <dd>Leg dich auf die Seite, beuge die Knie und streck beide Arme vor dir aus. Öffne den oberen Arm zur anderen Seite, während die Knie aufeinanderliegen. Führe den Arm langsam zurück.</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="exercise-demo-group" id="workout-metcon">
+            <h3>Metabolic Conditioning</h3>
+            <dl class="exercise-grid exercise-demo-list">
+                <div class="exercise-card exercise-card-copy" id="marschieren-auf-der-stelle" tabindex="-1">
+                    <dt>Zügig auf der Stelle marschieren</dt>
+                    <dd>Stell dich aufrecht hin und heb abwechselnd einen Fuß vom Boden. Setz den Fuß wieder unter dir auf und finde einen gleichmäßigen Rhythmus.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="seitliche-schritte" tabindex="-1">
+                    <dt>Seitliche Schritte</dt>
+                    <dd>Geh zwei Schritte zur Seite und stell nach jedem Schritt den zweiten Fuß nach. Wechsle dann in die andere Richtung und halte die Schritte kontrolliert.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="kniebeuge-mit-wadenheben" tabindex="-1">
+                    <dt>Kniebeuge mit Wadenheben</dt>
+                    <dd>Geh kontrolliert in die Kniebeuge. Richte dich auf, heb oben beide Fersen kurz an und setz sie wieder ab, bevor du die nächste Kniebeuge beginnst.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="rueckwaerts-taps" tabindex="-1">
+                    <dt>Rückwärts-Taps</dt>
+                    <dd>Stell dich hüftbreit hin und tipp mit den Zehen eines Fußes hinter dir kurz auf den Boden. Bring den Fuß zurück in den Stand und wechsle die Seite.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="vorwaerts-rueckwaertsschritte" tabindex="-1">
+                    <dt>Vorwärts- und Rückwärtsschritte</dt>
+                    <dd>Such dir etwas freien Platz. Geh zwei kleine Schritte nach vorn und zwei zurück. Halte den Rhythmus und setz jeden Fuß bewusst auf.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="seitliche-schritte-mit-miniband" tabindex="-1">
+                    <dt>Seitliche Schritte mit Miniband</dt>
+                    <dd>Leg das Miniband knapp oberhalb der Knie an und beuge Hüfte und Knie leicht. Mach einen kleinen Schritt zur Seite und führ den anderen Fuß nach, bis das Band noch leicht gespannt ist.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="aufstehen-und-hinsetzen" tabindex="-1">
+                    <dt>Aufstehen und Hinsetzen</dt>
+                    <dd>Setz dich auf einen stabilen, rutschfesten Stuhl und stell beide Füße unter die Knie. Neig dich leicht vor, steh auf und senk dich kontrolliert wieder auf die Sitzfläche.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="radfahren-im-wechseltempo" tabindex="-1">
+                    <dt>Radfahren im Wechseltempo</dt>
+                    <dd>Stell den Sattel so ein, dass dein Knie am unteren Pedalpunkt leicht gebeugt bleibt. Wechsle im Sitzen zwischen lockerem und zügigerem Treten. Halte den Widerstand so, dass du rund treten kannst.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="step-jacks-mit-armheben" tabindex="-1">
+                    <dt>Step Jacks mit Armheben</dt>
+                    <dd>Mach einen Schritt zur Seite und heb dabei beide Arme bis in einen angenehmen Bereich. Schließ den Stand wieder, senk die Arme und wechsle die Seite.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="kettlebell-kreuzheben" tabindex="-1">
+                    <dt>Kettlebell-Kreuzheben</dt>
+                    <dd>Stell die Kettlebell zwischen deine Füße. Schieb die Hüfte zurück, greif den Griff mit beiden Händen und richte dich auf. Führ das Gewicht auf demselben Weg kontrolliert zum Boden zurück.</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="exercise-demo-group" id="workout-pump">
+            <h3>Pump</h3>
+            <dl class="exercise-grid exercise-demo-list">
+                <div class="exercise-card exercise-card-copy" id="glute-bridge" tabindex="-1">
+                    <dt>Glute Bridge</dt>
+                    <dd>Leg dich auf den Rücken und stell beide Füße auf. Drück die Füße in den Boden und heb das Becken, bis Oberschenkel und Oberkörper ungefähr eine Linie bilden. Senk es kontrolliert ab.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="wadenheben-im-stand" tabindex="-1">
+                    <dt>Wadenheben im Stand</dt>
+                    <dd>Stell dich hüftbreit hin und halte dich bei Bedarf leicht fest. Heb beide Fersen, halte oben kurz und setz sie langsam wieder ab.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="rueckwaerts-ausfallschritte" tabindex="-1">
+                    <dt>Rückwärts-Ausfallschritte</dt>
+                    <dd>Mach aus dem Stand mit einem Bein einen Schritt nach hinten. Beuge beide Knie so weit, wie du sicher balancierst. Drück dich über den vorderen Fuß wieder hoch und bring den hinteren Fuß zurück.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="hueftbeuge-im-stand" tabindex="-1">
+                    <dt>Hüftbeuge im Stand</dt>
+                    <dd>Stell dich hüftbreit hin und beuge die Knie leicht. Schieb die Hüfte nach hinten, bis sich der Oberkörper nach vorn neigt. Schieb die Hüfte wieder nach vorn, um dich aufzurichten.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="liegestuetz-an-der-wand" tabindex="-1">
+                    <dt>Liegestütz an der Wand</dt>
+                    <dd>Stell dich mit etwas Abstand vor eine Wand und setz die Hände etwa auf Brusthöhe auf. Beuge die Ellenbogen, nähere dich der Wand und drück dich kontrolliert zurück.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="kurzhantel-rudern" tabindex="-1">
+                    <dt>Kurzhantel-Rudern</dt>
+                    <dd>Stütz dich bei Bedarf mit einer Hand an einer stabilen Bank ab. Lass die Hantel mit der anderen Hand nach unten hängen, zieh den Ellenbogen Richtung Hüfte und senk die Hantel langsam wieder ab.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="kurzhantel-seitheben" tabindex="-1">
+                    <dt>Kurzhantel-Seitheben</dt>
+                    <dd>Halte in jeder Hand eine leichte Hantel und beuge die Ellenbogen ein wenig. Heb die Arme seitlich bis in einen angenehmen Bereich. Senk die Hanteln langsam zurück.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="goblet-squat" tabindex="-1">
+                    <dt>Goblet Squat</dt>
+                    <dd>Halte eine Kettlebell mit beiden Händen dicht vor der Brust. Beuge Hüfte und Knie, halte die Füße am Boden und richte dich aus der kontrollierten Tiefe wieder auf.</dd>
+                </div>
+                <div class="exercise-card exercise-card-copy" id="rudern-am-kabelzug" tabindex="-1">
+                    <dt>Rudern am Kabelzug</dt>
+                    <dd>Setz dich stabil vor den Kabelzug und greif den Rudergriff. Zieh ihn Richtung untere Rippen und führ ihn langsam zurück. Halt deinen Oberkörper dabei möglichst ruhig.</dd>
+                </div>
+            </dl>
+        </div>
     </section>
 
     <section aria-labelledby="skill-exercises-title">
