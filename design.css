@@ -521,6 +521,45 @@ body.home-page {
     scroll-margin-top: var(--pf-nav-height);
 }
 
+.instagram-posts:not([hidden]) {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.instagram-posts a {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--pf-line);
+    border-radius: 0.75rem;
+    background: var(--pf-paper);
+    color: var(--pf-ink);
+}
+
+.instagram-posts img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.instagram-posts span {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding: 0.875rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+@media (min-width: 700px) {
+    .instagram-posts:not([hidden]) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .home-page main > .newsletter-section {
     padding-block: clamp(1.5rem, 4vw, 3rem);
     background: var(--pf-soft);

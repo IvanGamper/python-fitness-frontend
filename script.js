@@ -187,9 +187,56 @@ function initialisiereGuideFormular() {
     });
 }
 
+async function initialisiereInstagramFeed() {
+    const liste = document.getElementById("instagram-posts");
+    const status = document.getElementById("instagram-status");
+
+    if (!liste || !status) return;
+
+    try {
+        const response = await fetch(`${BACKEND_URL}/instagram-posts`);
+        if (!response.ok) throw new Error("Instagram-Feed nicht verfügbar");
+
+        const beitraege = await response.json();
+        if (beitraege.length === 0) {
+            status.textContent = "Es sind noch keine Beiträge verfügbar.";
+            return;
+        }
+
+        for (const beitrag of beitraege) {
+            const karte = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = beitrag.permalink;
+
+            if (beitrag.preview_url) {
+                const bild = document.createElement("img");
+                bild.src = beitrag.preview_url;
+                bild.alt = "";
+                bild.loading = "lazy";
+                bild.referrerPolicy = "no-referrer";
+                bild.addEventListener("error", () => bild.remove(), { once: true });
+                link.append(bild);
+            }
+
+            const text = document.createElement("span");
+            text.textContent = beitrag.caption || "Beitrag auf Instagram ansehen";
+
+            link.append(text);
+            karte.append(link);
+            liste.append(karte);
+        }
+
+        liste.hidden = false;
+        status.hidden = true;
+    } catch {
+        status.textContent = "Instagram-Beiträge sind gerade nicht verfügbar.";
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     initialisiereNavigation();
     initialisiereAboutAnimation();
     initialisiereHintergrundvideo();
     initialisiereGuideFormular();
+    initialisiereInstagramFeed();
 });
