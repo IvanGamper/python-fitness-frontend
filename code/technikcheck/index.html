@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/;
+        connect-src https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/ https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task;
+        form-action 'none';
+        base-uri 'none'
+    ">
+    <title>Handstand-Check – Python Fitness</title>
+    <link rel="stylesheet" href="../../style.css?v=20261206-1">
+    <link rel="stylesheet" href="../../design.css?v=home-readability-1">
+    <link rel="stylesheet" href="technikcheck.css?v=alignment-1">
+</head>
+<body class="code-page technikcheck-page">
+    <header class="page-title-band">
+        <h1>Handstand-Check</h1>
+        <p>Prüfe die Ausrichtung deines Handstands auf einem Foto.</p>
+    </header>
+
+    <main class="code-main">
+        <div class="code-tool-panel technikcheck-panel">
+            <label for="handstand-foto">Handstandfoto auswählen</label>
+            <input id="handstand-foto" type="file" accept="image/*"
+                   aria-describedby="foto-perspektive foto-privatsphaere">
+            <p id="foto-perspektive">Fotografiere deinen Handstand von der Seite. Halte die Kamera gerade und nimm den ganzen Körper ins Bild.</p>
+            <p id="foto-privatsphaere">Dein Foto bleibt in deinem Browser.</p>
+            <p id="foto-status" role="status"></p>
+            <canvas id="vorschau" role="img"
+                    aria-label="Handstandfoto mit markierten Körperpunkten"
+                    hidden></canvas>
+            <div class="technikcheck-ergebnis" id="alignment-ergebnis" hidden>
+                <h2>Ausrichtung im Foto</h2>
+                <p id="alignment-zusammenfassung" role="status"></p>
+                <ul id="alignment-messwerte" hidden></ul>
+                <p id="alignment-massstab" hidden>
+                    Die gestrichelte Linie steht senkrecht über dem Handgelenk.
+                    Als Maßstab dient der senkrechte Abstand vom Handgelenk zum Sprunggelenk im Foto.
+                </p>
+            </div>
+            <noscript><p>Aktiviere JavaScript, um Körperpunkte auf dem Foto zu markieren.</p></noscript>
+        </div>
+
+        <a class="code-demo-link" href="../../workout/uebungen.html#handstand">
+            Zur Übung Handstand
+        </a>
+    </main>
+
+    <script type="module" src="technikcheck.js?v=alignment-1"></script>
+</body>
+</html>

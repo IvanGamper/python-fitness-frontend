@@ -1,0 +1,84 @@
+.technikcheck-page .code-main {
+    max-width: 52rem;
+    padding-block: clamp(1.5rem, 5vw, 3rem);
+}
+
+.technikcheck-panel {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 0 1.25rem;
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.technikcheck-panel label {
+    font-weight: 700;
+}
+
+.technikcheck-panel input {
+    max-inline-size: 100%;
+}
+
+.technikcheck-panel p {
+    margin: 0;
+}
+
+.technikcheck-panel #foto-privatsphaere {
+    color: var(--pf-muted);
+}
+
+.technikcheck-panel canvas:not([hidden]) {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+}
+
+.handstand-check-frame {
+    display: block;
+    inline-size: min(100%, 52rem);
+    block-size: 19rem;
+    border: 0;
+}
+
+html.technikcheck-eingebettet {
+    scrollbar-gutter: auto;
+}
+
+.technikcheck-eingebettet .technikcheck-page {
+    background: transparent;
+}
+
+.technikcheck-eingebettet .technikcheck-page .code-main {
+    inline-size: 100%;
+    padding: 0;
+}
+
+.technikcheck-eingebettet .technikcheck-panel {
+    margin: 0;
+}
+
+.technikcheck-eingebettet :is(.page-title-band, .code-demo-link) {
+    display: none;
+}
+
+.technikcheck-ergebnis {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--pf-soft);
+}
+
+.technikcheck-ergebnis h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    letter-spacing: normal;
+}
+
+.technikcheck-ergebnis ul {
+    margin: 0.6rem 0;
+    padding-inline-start: 1.25rem;
+}
+
+.technikcheck-ergebnis #alignment-massstab {
+    color: var(--pf-muted);
+    font-size: 0.9rem;
+}
