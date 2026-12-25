@@ -1,11 +1,7 @@
-const equipmentNamen = {
-    hanteln: "Kurzhanteln",
-    band: "Miniband",
-    kettlebell: "Kettlebell",
-    stuhl: "stabiler Stuhl",
-    kabel: "Kabelzug",
-    rad: "Ergometer",
-};
+const workoutSprache = document.documentElement.lang;
+const generatorTexte = workoutGeneratorTexte[workoutSprache] ?? workoutGeneratorTexte.de;
+const equipmentNamen = generatorTexte.equipment;
+const bibliothekUrl = new URL("../workout/uebungen.html", document.currentScript.src);
 
 const uebungsDemos = new Map([
     ["Kniebeugen", "kniebeuge"],
@@ -42,9 +38,7 @@ const uebungsDemos = new Map([
 
 const workoutArten = {
     flexibility: {
-        name: "Flexibility",
         stationsMinuten: 2,
-        takt: "Bewege oder dehne dich 60 Sek. in einem angenehmen Bereich. Bei einseitigen Übungen je 30 Sek. pro Seite. Die nächsten 60 Sek. sind für Pause und Wechsel.",
         uebungen: [
             { name: "90/90-Hüftwechsel", hinweis: "Setz dich aufrecht hin und lass die Knie langsam von einer Seite zur anderen sinken." },
             { name: "Hüftbeuger-Dehnung im Halbkniestand", hinweis: "Richte das Becken auf und lass die Arme locker." },
@@ -59,9 +53,7 @@ const workoutArten = {
         ],
     },
     metcon: {
-        name: "Metabolic Conditioning",
         stationsMinuten: 1,
-        takt: "Bewege dich je Station 35 Sek. in einem Tempo, bei dem du noch sprechen kannst. Danach 25 Sek. locker gehen oder pausieren.",
         uebungen: [
             { name: "Zügig auf der Stelle marschieren", hinweis: "Heb die Füße im gleichmäßigen Rhythmus an." },
             { name: "Seitliche Schritte", hinweis: "Geh abwechselnd zwei Schritte nach links und rechts." },
@@ -76,9 +68,7 @@ const workoutArten = {
         ],
     },
     pump: {
-        name: "Pump",
         stationsMinuten: 2,
-        takt: "Mach je Station 8–12 kontrollierte Wiederholungen in bis zu 40 Sek. Teile einseitige Sätze auf beide Seiten auf. Pausiere für den Rest der 2 Minuten.",
         uebungen: [
             { name: "Kniebeugen", hinweis: "Geh so tief, wie du die Bewegung kontrollieren kannst." },
             { name: "Glute Bridge", hinweis: "Leg dich auf den Rücken, lass die Arme locker und heb das Becken kontrolliert an." },
@@ -179,8 +169,7 @@ function erstelleWorkout(art, dauer, mitSchulter, equipment) {
     auswahl.push(...zufallsauswahl(restlicheUebungen, anzahl - auswahl.length));
 
     return {
-        name: workout.name,
-        takt: workout.takt,
+        ...generatorTexte.arten[art],
         aufwaermen,
         hauptteil,
         ausklang,
@@ -209,50 +198,51 @@ workoutFormular.addEventListener("submit", (event) => {
     const daten = new FormData(workoutFormular);
     const dauer = Number(daten.get("dauer"));
     const mitSchulter = daten.get("schulter") === "ja";
-    const workout = erstelleWorkout(daten.get("art"), dauer, mitSchulter, daten.getAll("equipment"));
+    const art = daten.get("art");
+    const workout = erstelleWorkout(art, dauer, mitSchulter, daten.getAll("equipment"));
 
     const geraete = new Set(workout.uebungen.filter((uebung) => uebung.equipment).map((uebung) => equipmentNamen[uebung.equipment]));
-    const equipmentText = geraete.size ? [...geraete].join(", ") : "Körpergewicht";
-    const schulterText = mitSchulter ? "mit Schulterübungen" : "ohne gezielte Schulterbelastung";
-    zusammenfassung.textContent = `${workout.name} · ${dauer} Min. · ${schulterText} · ${equipmentText}`;
-    aufwaermenTitel.textContent = `Aufwärmen · ${workout.aufwaermen} Min.`;
-    hauptteilTitel.textContent = `Hauptteil · ${workout.hauptteil} Min.`;
+    const equipmentText = geraete.size ? [...geraete].join(", ") : generatorTexte.koerpergewicht;
+    const schulterText = mitSchulter ? generatorTexte.mitSchulter : generatorTexte.ohneSchulter;
+    const minuten = generatorTexte.minuten;
+    zusammenfassung.textContent = `${workout.name} · ${dauer} ${minuten} · ${schulterText} · ${equipmentText}`;
+    aufwaermenTitel.textContent = `${generatorTexte.aufwaermen} · ${workout.aufwaermen} ${minuten}`;
+    hauptteilTitel.textContent = `${generatorTexte.hauptteil} · ${workout.hauptteil} ${minuten}`;
     taktText.textContent = workout.takt;
-    ausklangTitel.textContent = `Ausklang · ${workout.ausklang} Min.`;
+    ausklangTitel.textContent = `${generatorTexte.ausklang} · ${workout.ausklang} ${minuten}`;
 
-    const rundenEinheit = workout.runden === 1 ? "Runde" : "Runden";
-    let anleitung = `${workout.runden} ${rundenEinheit} in der angegebenen Reihenfolge.`;
-    if (workout.extraStationen === 1) {
-        anleitung += " Danach die erste Station noch einmal.";
-    } else if (workout.extraStationen > 1) {
-        anleitung += ` Danach die ersten ${workout.extraStationen} Stationen noch einmal.`;
-    }
-    rundenText.textContent = anleitung;
+    const runden = generatorTexte.runden(workout.runden);
+    rundenText.textContent = workout.extraStationen > 0
+        ? `${runden} ${generatorTexte.extraStationen(workout.extraStationen)}`
+        : runden;
 
+    const uebersetzungen = uebungsTexte[workoutSprache]?.[art];
     uebungsliste.replaceChildren(...workout.uebungen.map((uebung) => {
+        const anzeige = uebersetzungen?.get(uebung.name) ?? uebung;
         const listenpunkt = document.createElement("li");
         const name = document.createElement("strong");
         const hinweis = document.createElement("span");
-        name.textContent = uebung.equipment ? `${uebung.name} · ${equipmentNamen[uebung.equipment]}` : uebung.name;
-        hinweis.textContent = uebung.hinweis;
+        name.textContent = uebung.equipment ? `${anzeige.name} · ${equipmentNamen[uebung.equipment]}` : anzeige.name;
+        hinweis.textContent = anzeige.hinweis;
         listenpunkt.append(name, hinweis);
 
         const demoId = uebungsDemos.get(uebung.name);
         if (demoId) {
             const demoLink = document.createElement("a");
-            demoLink.href = `../workout/uebungen.html#${demoId}`;
+            demoLink.href = new URL("#" + demoId, bibliothekUrl).href;
             demoLink.className = "exercise-demo-link";
             demoLink.target = "_blank";
             demoLink.rel = "noopener";
-            demoLink.textContent = demoId === "kniebeuge" ? "Fotos ansehen" : "Anleitung ansehen";
-            demoLink.setAttribute("aria-label", `${demoLink.textContent}: ${uebung.name} (öffnet in einem neuen Tab)`);
+            demoLink.hreflang = "de";
+            demoLink.textContent = demoId === "kniebeuge" ? generatorTexte.fotos : generatorTexte.anleitung;
+            demoLink.setAttribute("aria-label", `${demoLink.textContent}: ${anzeige.name} (${generatorTexte.neuerTab})`);
             listenpunkt.append(demoLink);
         }
         return listenpunkt;
     }));
 
     extraPauseText.hidden = workout.extraPause === 0;
-    extraPauseText.textContent = `Zum Abschluss des Hauptteils ${workout.extraPause} Min. extra Pause.`;
+    extraPauseText.textContent = generatorTexte.extraPause(workout.extraPause);
     ergebnis.hidden = false;
     titel.focus();
     blendeSanftEin(ergebnis);

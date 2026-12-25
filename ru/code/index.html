@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Составь тренировку на гибкость, выносливость или памп с учётом времени и доступного оборудования.">
+    <title>Генератор тренировок – Python Fitness</title>
+    <link rel="canonical" href="https://pythonfitness.de/ru/code/">
+    <link rel="alternate" hreflang="de" href="https://pythonfitness.de/code/">
+    <link rel="alternate" hreflang="en" href="https://pythonfitness.de/en/code/">
+    <link rel="alternate" hreflang="ru" href="https://pythonfitness.de/ru/code/">
+    <link rel="alternate" hreflang="x-default" href="https://pythonfitness.de/code/">
+    <link rel="stylesheet" href="../../style.css?v=20261206-1">
+    <link rel="stylesheet" href="../../design.css?v=language-switcher-2">
+    <link rel="stylesheet" href="../../code/workout.css?v=uebungsbibliothek-2">
+</head>
+<body class="code-page site-page workout-page">
+
+<nav class="hero-nav site-nav" aria-label="Главное меню">
+    <a class="nav-brand" href="../index.html#top" aria-label="Главная страница Python Fitness">PYTHON FITNESS</a>
+
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false"
+            aria-controls="nav-panel" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>МЕНЮ</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Закрыть меню">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/">Программы</a>
+            <a href="../coaching/">Тренировки</a>
+            <a href="../about/">Обо мне</a>
+            <details class="workout-nav">
+                <summary>Тренировки и упражнения</summary>
+                <div class="workout-submenu">
+                    <a href="../workout/">Тренировка дня</a>
+                    <a href="./" aria-current="page">Генератор тренировок</a>
+                    <a href="../../workout/uebungen.html" hreflang="de">Библиотека упражнений</a>
+                    <a href="../../workout/pump-pause.html" hreflang="de">Pump &amp; Pause</a>
+                </div>
+            </details>
+            <a href="../blog/">Блог</a>
+        </div>
+        <nav class="language-switcher" aria-label="Язык">
+            <a href="../../code/" lang="de" hreflang="de">Deutsch</a>
+            <a href="../../en/code/" lang="en" hreflang="en">English</a>
+            <a href="./" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+        </nav>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness в Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness на YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+<div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+<header class="page-title-band">
+    <h1>Генератор тренировок</h1>
+</header>
+
+<main class="code-main" id="workout-generator">
+    <p class="workout-library-link"><a href="../../workout/uebungen.html" hreflang="de">Открыть библиотеку упражнений (на немецком)</a></p>
+    <form class="workout-form" id="workout-form" aria-label="Настройки тренировки">
+        <div class="workout-fields" id="workout-demo">
+            <div>
+                <label for="workout-focus">Тип тренировки</label>
+                <select id="workout-focus" name="art">
+                    <option value="flexibility">Гибкость</option>
+                    <option value="metcon">Тренировка выносливости</option>
+                    <option value="pump">Памп</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="workout-duration">Длительность в минутах</label>
+                <input id="workout-duration" name="dauer" type="number" min="10" max="60" step="1"
+                       value="20" aria-describedby="workout-duration-hint" required>
+                <small id="workout-duration-hint">От 10 до 60 минут с учётом перерывов.</small>
+            </div>
+
+            <div>
+                <label for="workout-shoulder">Нагрузка на плечи</label>
+                <select id="workout-shoulder" name="schulter">
+                    <option value="nein">Без целевой нагрузки на плечи</option>
+                    <option value="ja">Включить упражнения для плеч</option>
+                </select>
+            </div>
+        </div>
+
+        <fieldset class="workout-equipment">
+            <legend>Доступное оборудование</legend>
+            <p>Отметь оборудование, которое у тебя есть. Если ничего не выбрать, тренировка будет с собственным весом.</p>
+            <div class="workout-equipment-options">
+                <label><input type="checkbox" name="equipment" value="hanteln"> Гантели</label>
+                <label><input type="checkbox" name="equipment" value="band"> Мини-лента</label>
+                <label><input type="checkbox" name="equipment" value="kettlebell"> Гиря</label>
+                <label><input type="checkbox" name="equipment" value="stuhl"> Устойчивый стул</label>
+                <label><input type="checkbox" name="equipment" value="kabel"> Блочный тренажёр</label>
+                <label><input type="checkbox" name="equipment" value="rad"> Велотренажёр</label>
+            </div>
+        </fieldset>
+
+        <button type="submit">Составить тренировку</button>
+        <noscript><p>Включи JavaScript, чтобы составить тренировку.</p></noscript>
+    </form>
+
+    <section class="workout-result" id="workout-result" aria-labelledby="workout-result-title" hidden>
+        <h2 id="workout-result-title" tabindex="-1">Твоя тренировка</h2>
+        <p id="workout-summary" class="workout-summary"></p>
+        <ol class="workout-phases">
+            <li>
+                <h3 id="workout-warmup"></h3>
+                <p>Спокойно пошагай на месте и мягко разомни тазобедренные и голеностопные суставы небольшими контролируемыми движениями.</p>
+            </li>
+            <li>
+                <h3 id="workout-main-time"></h3>
+                <p id="workout-timing"></p>
+                <p id="workout-rounds"></p>
+                <ol id="workout-exercises" class="workout-exercises"></ol>
+                <p id="workout-extra-rest" hidden></p>
+            </li>
+            <li>
+                <h3 id="workout-cooldown"></h3>
+                <p>Спокойно походи, пока дыхание не станет ровнее.</p>
+            </li>
+        </ol>
+    </section>
+
+    <details class="workout-python-example">
+        <summary>Пример на Python</summary>
+        <article class="code-article">
+            <div class="code-article-heading">
+                <p class="section-kicker">ШАГ ЗА ШАГОМ</p>
+                <h2>Пишем генератор тренировок на Python</h2>
+                <p>Наш первый проект случайным образом выбирает упражнения из списка. Нескольких строк кода достаточно, чтобы составить простую тренировку.</p>
+                <a class="code-demo-link" href="#workout-demo">Попробовать генератор</a>
+            </div>
+
+            <section class="code-step">
+                <div class="code-step-number">1</div>
+                <div>
+                    <h3>Собираем упражнения</h3>
+                    <p>Сначала решаем, какие упражнения относятся к каждой категории. В словаре ключом будет категория, а значением — список упражнений.</p>
+                    <pre><code>UEBUNGEN = {
+    "mobility": [
+        "Глубокий присед", "Казачий присед", "Комплексная растяжка в выпаде",
+        "Смена положения бёдер 90/90", "Поворот грудного отдела"
+    ],
+    "kraft": [
+        "Приседание", "Отжимание", "Планка",
+        "Выпад назад", "Ягодичный мостик"
+    ]
+}</code></pre>
+                </div>
+            </section>
+
+            <section class="code-step">
+                <div class="code-step-number">2</div>
+                <div>
+                    <h3>Выбираем три упражнения</h3>
+                    <p>С помощью <code>random.sample()</code> Python выбирает три разных упражнения из нужного списка. Функция возвращает готовую тренировку.</p>
+                    <pre><code>import random
+
+def erstelle_workout(fokus, anzahl=3):
+    passende_uebungen = UEBUNGEN[fokus]
+    return random.sample(passende_uebungen, anzahl)</code></pre>
+                </div>
+            </section>
+
+            <section class="code-step">
+                <div class="code-step-number">3</div>
+                <div>
+                    <h3>Выводим тренировку</h3>
+                    <p>Вызови функцию и выведи каждое упражнение. При следующем запуске набор может измениться. Замени <code>"mobility"</code> на <code>"kraft"</code>, чтобы выбрать силовые упражнения.</p>
+                    <pre><code>workout = erstelle_workout("mobility")
+
+print("Твоя тренировка на сегодня:")
+for uebung in workout:
+    print("-", uebung)</code></pre>
+                </div>
+            </section>
+
+            <aside class="code-tip"><strong>Следующий шаг</strong> Добавь свои категории, например <code>"handstand"</code> или <code>"back"</code>. Позже можно добавить число повторений, длительность или уровень сложности.</aside>
+        </article>
+    </details>
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="../index.html">Python Fitness</a></h2>
+            <p>Персональные тренировки и мобильность<br>Очно, на улице и онлайн</p>
+            <p>Брухзаль и окрестности Карлсруэ</p>
+        </div>
+
+        <div>
+            <h2>Навигация</h2>
+            <ul>
+                <li><a href="../programme/">Программы</a></li>
+                <li><a href="../coaching/">Тренировки</a></li>
+                <li><a href="../about/">Обо мне</a></li>
+                <li><a href="../blog/">Блог</a></li>
+                <li><a href="../index.html#newsletter">Гид по стойке на руках</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Контакты</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%98%D0%B2%D0%B0%D0%BD!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E."
+                       target="_blank" rel="noopener noreferrer">Первая консультация через WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../../datenschutz.html">Конфиденциальность</a>
+        <p>Информация на сайте не заменяет консультацию врача.</p>
+    </div>
+</footer>
+
+<script src="../../script.js?v=home-languages-1"></script>
+<script src="../../code/workout-generator-texts.js?v=generator-languages-1"></script>
+<script src="../../code/workout-generator.js?v=generator-languages-1"></script>
+</body>
+</html>
