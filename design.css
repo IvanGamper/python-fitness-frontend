@@ -735,6 +735,10 @@ body.home-page {
     line-height: 1.7;
 }
 
+.home-page :is(.section-intro, .about-text) > p:not(.eyebrow) {
+    max-inline-size: 62ch;
+}
+
 .home-page .eyebrow,
 .code-page .section-kicker {
     color: var(--pf-link);
@@ -857,6 +861,24 @@ body.home-page {
 
 .home-page .offer-section h2 {
     color: var(--pf-dark-text);
+}
+
+#angebot:target .section-intro h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--pf-accent);
+    text-underline-offset: 0.22em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #angebot:target .section-intro h2 {
+        animation: angebot-markieren 280ms ease-out;
+    }
+}
+
+@keyframes angebot-markieren {
+    from {
+        text-decoration-color: transparent;
+    }
 }
 
 .home-page .offer-section :is(.section-intro p, .main-offer-card p) {
