@@ -1,3 +1,5 @@
+import { istSichtbar, ladePoseModell } from "./pose-modell.js?v=1";
+
 const auswahl = document.querySelector("#handstand-foto");
 const status = document.querySelector("#foto-status");
 const canvas = document.querySelector("#vorschau");
@@ -11,30 +13,11 @@ if (window.parent !== window && new URLSearchParams(location.search).get("embed"
     document.documentElement.classList.add("technikcheck-eingebettet");
 }
 
-const basis = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
-const modellPfad = "https://storage.googleapis.com/mediapipe-models/" +
-    "pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
 const gelenkNamen = ["Handgelenk", "Schulter", "Hüfte", "Sprunggelenk"];
 const gelenkIndizes = [[15, 11, 23, 27], [16, 12, 24, 28]];
 const toleranzProzent = 6;
 
 let modell;
-
-async function ladeModell() {
-    const { FilesetResolver, PoseLandmarker } = await import(basis + "/vision_bundle.mjs");
-    const vision = await FilesetResolver.forVisionTasks(basis + "/wasm");
-
-    return PoseLandmarker.createFromOptions(vision, {
-        baseOptions: { modelAssetPath: modellPfad },
-        runningMode: "IMAGE",
-        numPoses: 1,
-    });
-}
-
-function istSichtbar(punkt) {
-    return punkt && punkt.visibility >= 0.6 &&
-        punkt.x >= 0 && punkt.x <= 1 && punkt.y >= 0 && punkt.y <= 1;
-}
 
 function missAusrichtung(punkte, breite, hoehe) {
     const seiten = gelenkIndizes.map((indizes) => {
@@ -125,7 +108,7 @@ auswahl.addEventListener("change", async () => {
         ctx.drawImage(bild, 0, 0, canvas.width, canvas.height);
         canvas.hidden = false;
 
-        modell ??= await ladeModell();
+        modell ??= await ladePoseModell("IMAGE");
         const punkte = modell.detect(canvas).landmarks[0] ?? [];
         const sichtbar = punkte.filter(istSichtbar);
         const ausrichtung = missAusrichtung(punkte, canvas.width, canvas.height);

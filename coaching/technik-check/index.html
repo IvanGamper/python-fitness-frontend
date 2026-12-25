@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/;
+        connect-src https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/ https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task;
+        media-src blob:;
+        form-action 'none';
+        base-uri 'none'
+    ">
+    <title>Technik-Check – Coaching | Python Fitness</title>
+    <link rel="stylesheet" href="../../style.css?v=20261206-1">
+    <link rel="stylesheet" href="../../design.css?v=home-readability-1">
+    <link rel="stylesheet" href="../../code/technikcheck/technikcheck.css?v=alignment-1">
+    <link rel="stylesheet" href="technik-check.css">
+</head>
+<body class="code-page coaching-technik-page">
+    <header class="page-title-band">
+        <a class="coaching-technik-zurueck" href="../#angebote">Zurück zum Coaching</a>
+        <h1>Technik-Check</h1>
+        <p>Wähle eine Übung. Dein Foto oder Video wird direkt im Browser ausgewertet.</p>
+    </header>
+
+    <main class="code-main">
+        <nav class="technik-auswahl" aria-label="Übung für den Technik-Check">
+            <a href="#handstand">Handstand</a>
+            <a href="#kabelrudern">Aufrechtes Kabelrudern</a>
+        </nav>
+
+        <section id="handstand" aria-labelledby="technik-handstand-titel">
+            <h2 id="technik-handstand-titel">Handstand</h2>
+            <iframe id="handstand-check-frame" class="handstand-check-frame"
+                    src="../../code/technikcheck/?embed=1" title="Handstandfoto prüfen"
+                    loading="lazy"></iframe>
+        </section>
+
+        <section id="kabelrudern" aria-labelledby="technik-rudern-titel">
+            <h2 id="technik-rudern-titel">Aufrechtes Kabelrudern</h2>
+            <div class="code-tool-panel technikcheck-panel">
+                <label for="rudern-video">Rudervideo auswählen</label>
+                <input id="rudern-video" type="file" accept="video/*" aria-describedby="rudern-hinweis">
+                <p id="rudern-hinweis">Filme von der Seite, sodass Schulter, Ellenbogen, Handgelenk und Hüfte zu sehen sind.</p>
+                <p id="rudern-status" role="status"></p>
+                <progress id="rudern-fortschritt" aria-label="Fortschritt der Videoauswertung" hidden></progress>
+
+                <div class="rudern-ausgabe" id="rudern-ausgabe" hidden>
+                    <div class="rudern-player">
+                        <video id="rudern-vorschau" controls playsinline preload="metadata"
+                               aria-label="Ausgewähltes Rudervideo"></video>
+                        <canvas id="rudern-koerperpunkte" aria-hidden="true"></canvas>
+                    </div>
+                    <div id="rudern-ergebnis" hidden>
+                        <h3>Auswertung</h3>
+                        <p id="rudern-zusammenfassung" role="status"></p>
+                        <ol id="rudern-wiederholungen" hidden></ol>
+                    </div>
+                </div>
+                <noscript><p>Aktiviere JavaScript, um dein Rudervideo auszuwerten.</p></noscript>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="../../code/technikcheck/einbettung.js?v=alignment-1"></script>
+    <script type="module" src="rudern.js"></script>
+</body>
+</html>
