@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python Fitness Workout of the Day with training instructions and comments.">
+    <title>Workout of the Day – Python Fitness</title>
+    <link rel="canonical" href="https://pythonfitness.de/en/workout/">
+    <link rel="alternate" hreflang="de" href="https://pythonfitness.de/workout/">
+    <link rel="alternate" hreflang="en" href="https://pythonfitness.de/en/workout/">
+    <link rel="alternate" hreflang="ru" href="https://pythonfitness.de/ru/workout/">
+    <link rel="alternate" hreflang="x-default" href="https://pythonfitness.de/workout/">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../design.css?v=language-switcher-2">
+    <link rel="stylesheet" href="../../workout/workout-of-the-day.css?v=wod-panorama-2">
+</head>
+<body class="content-page site-page wod-page">
+<nav class="hero-nav site-nav" aria-label="Main navigation">
+    <a class="nav-brand" href="../index.html#top" aria-label="Python Fitness home">PYTHON FITNESS</a>
+
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false"
+            aria-controls="nav-panel" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>MENU</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Close menu">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/">Programs</a>
+            <a href="../coaching/">Coaching</a>
+            <a href="../about/">About</a>
+            <details class="workout-nav">
+                <summary>Workout</summary>
+                <div class="workout-submenu">
+                    <a href="./" aria-current="page">Workout of the Day</a>
+                    <a href="../../code/index.html" hreflang="de">Workout Generator</a>
+                    <a href="../../workout/uebungen.html" hreflang="de">Exercise Library</a>
+                    <a href="../../workout/pump-pause.html" hreflang="de">Pump &amp; Pause</a>
+                </div>
+            </details>
+            <a href="../blog/">Blog</a>
+        </div>
+        <nav class="language-switcher" aria-label="Language">
+            <a href="../../workout/" lang="de" hreflang="de">Deutsch</a>
+            <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+            <a href="../../ru/workout/" lang="ru" hreflang="ru">Русский</a>
+        </nav>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness on Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness on YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+
+<div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+<img class="wod-background" src="../../images/wod-landscape-background.jpg" alt="" fetchpriority="high" decoding="async">
+
+<header class="page-title-band">
+    <h1>Workout of the Day</h1>
+</header>
+
+<main class="wod-main">
+    <nav class="wod-day-nav" aria-label="Workouts by date">
+        <a class="wod-day-arrow wod-day-prev" href="2026-11-28.html" rel="prev" aria-label="Previous workout on 28 November 2026">←</a>
+        <time datetime="2026-11-29">Sunday, 29 November 2026</time>
+    </nav>
+
+    <div class="wod-card wod-workout">
+        <section aria-labelledby="wod-title" data-workout-id="spinning-shoulder-pronation-2026-11-29">
+            <p class="wod-meta">5 rounds · Indoor cycling bike</p>
+            <h2 id="wod-title">Spinning &amp; Shoulder Pronation</h2>
+            <div class="wod-block">
+                <h3>Per round</h3>
+                <ol>
+                    <li><strong>1 min 30 sec spinning</strong></li>
+                    <li>Shoulder pronation</li>
+                </ol>
+            </div>
+            <p class="wod-library-link"><a hreflang="de" href="../../workout/uebungen.html">View the exercise library (German)</a></p>
+        </section>
+        <figure class="wod-media">
+            <img src="../../images/Spiining%20WOD1.jpg" width="1844" height="4000"
+                 alt="Handlebars and workout display of the indoor cycling bike" decoding="async">
+        </figure>
+    </div>
+
+    <section class="wod-card" aria-labelledby="comment-title">
+        <h2 id="comment-title">Comments</h2>
+        <form id="wod-comment-form" class="wod-form">
+            <div>
+                <label for="wod-comment-name">Name or nickname</label>
+                <input id="wod-comment-name" name="name" required maxlength="40" autocomplete="nickname">
+            </div>
+            <div>
+                <label for="wod-comment-text">Comment</label>
+                <textarea id="wod-comment-text" name="text" rows="4" required maxlength="500"></textarea>
+            </div>
+            <p class="wod-note">Comments are visible to everyone.</p>
+            <button class="action-link" type="submit" disabled>Post comment</button>
+            <noscript><p class="wod-note">Enable JavaScript to read and post comments.</p></noscript>
+        </form>
+        <p id="wod-comment-status" class="wod-note" role="status"></p>
+        <p id="wod-comment-empty" class="wod-note">Loading comments…</p>
+        <ol id="wod-comments" class="wod-comments" aria-label="Latest comments"></ol>
+    </section>
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="../index.html">Python Fitness</a></h2>
+            <p>Personal training &amp; mobility<br>In person, outdoors and online</p>
+            <p>Bruchsal and the Karlsruhe area</p>
+        </div>
+
+        <div>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="../programme/">Programs</a></li>
+                <li><a href="../coaching/">Coaching</a></li>
+                <li><a href="../about/">About</a></li>
+                <li><a href="../blog/">Blog</a></li>
+                <li><a href="../index.html#newsletter">Handstand guide</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Contact</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=Hi%20Ivan%2C%20I%E2%80%99d%20like%20to%20book%20a%20free%20introductory%20call."
+                       target="_blank" rel="noopener noreferrer">Free introductory call via WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../../datenschutz.html">Privacy</a>
+        <p>This site does not replace medical advice.</p>
+    </div>
+</footer>
+<script src="../../script.js?v=home-languages-1"></script>
+<script src="../../workout/workout-of-the-day.js?v=wod-languages-1"></script>
+</body>
+</html>
