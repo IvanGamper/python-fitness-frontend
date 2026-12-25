@@ -1,3 +1,31 @@
+const anfrageSprachen = {
+    de: {
+        zielFehlt: "Bitte gib ein Trainingsziel ein.",
+        begruessung: "Hallo Ivan, ich interessiere mich für dein Coaching.",
+        angebot: "Angebot",
+        ziel: "Trainingsziel",
+        erfahrung: "Trainingserfahrung",
+        zeit: "Zeit pro Woche",
+    },
+    en: {
+        zielFehlt: "Please enter your training goal.",
+        begruessung: "Hi Ivan, I’m interested in your coaching.",
+        angebot: "Coaching option",
+        ziel: "Training goal",
+        erfahrung: "Training experience",
+        zeit: "Time per week",
+    },
+    ru: {
+        zielFehlt: "Укажи свою тренировочную цель.",
+        begruessung: "Привет, Иван! Меня интересуют твои тренировки.",
+        angebot: "Вариант тренировок",
+        ziel: "Тренировочная цель",
+        erfahrung: "Опыт тренировок",
+        zeit: "Время в неделю",
+    },
+};
+const anfrageTexte = anfrageSprachen[document.documentElement.lang] ?? anfrageSprachen.de;
+
 const anfrageFormular = document.getElementById("coaching-form");
 const angebot = document.getElementById("coaching-offer");
 const trainingsziel = document.getElementById("coaching-goal");
@@ -19,6 +47,12 @@ document.querySelectorAll("[data-coaching-offer]").forEach((link) => {
     });
 });
 
+trainingsziel.addEventListener("invalid", () => {
+    if (trainingsziel.validity.valueMissing) {
+        trainingsziel.setCustomValidity(anfrageTexte.zielFehlt);
+    }
+});
+
 anfrageFormular.addEventListener("input", () => {
     trainingsziel.setCustomValidity("");
     vorschau.hidden = true;
@@ -29,25 +63,25 @@ anfrageFormular.addEventListener("submit", (event) => {
 
     const ziel = trainingsziel.value.trim();
     if (!ziel) {
-        trainingsziel.setCustomValidity("Bitte gib ein Trainingsziel ein.");
+        trainingsziel.setCustomValidity(anfrageTexte.zielFehlt);
         trainingsziel.reportValidity();
         return;
     }
 
     const zeilen = [
-        "Hallo Ivan, ich interessiere mich für dein Coaching.",
+        anfrageTexte.begruessung,
         "",
-        "Angebot: " + angebot.selectedOptions[0].textContent,
-        "Trainingsziel: " + ziel,
+        `${anfrageTexte.angebot}: ${angebot.selectedOptions[0].textContent}`,
+        `${anfrageTexte.ziel}: ${ziel}`,
     ];
 
     if (erfahrung.value) {
-        zeilen.push("Trainingserfahrung: " + erfahrung.value);
+        zeilen.push(`${anfrageTexte.erfahrung}: ${erfahrung.selectedOptions[0].textContent}`);
     }
 
     const zeit = zeitProWoche.value.trim();
     if (zeit) {
-        zeilen.push("Zeit pro Woche: " + zeit);
+        zeilen.push(`${anfrageTexte.zeit}: ${zeit}`);
     }
 
     const text = zeilen.join("\n");

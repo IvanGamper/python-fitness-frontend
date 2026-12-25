@@ -123,30 +123,37 @@ body.code-page {
 .language-switcher {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    width: fit-content;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    border: 1px solid var(--pf-dark-line);
+    border-radius: 12px;
+    background: var(--pf-dark-surface);
 }
 
-.language-switcher a {
+.hero-nav .language-switcher a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     min-height: 44px;
-    padding-inline: 0.5rem;
-    border-radius: 6px;
-    color: var(--pf-dark-text);
+    padding: 0 0.55rem;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--pf-dark-muted);
     font-size: 0.875rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
 }
 
-.language-switcher a:is(:hover, :focus-visible) {
-    background: var(--pf-dark-surface);
+.hero-nav .language-switcher a:is(:hover, :focus-visible) {
+    background: var(--pf-dark);
+    color: var(--pf-dark-text);
 }
 
-.language-switcher a[aria-current="page"] {
-    color: var(--pf-accent);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+.hero-nav .language-switcher a[aria-current="page"] {
+    background: var(--pf-accent);
+    color: var(--pf-ink);
 }
 
 .workout-nav {

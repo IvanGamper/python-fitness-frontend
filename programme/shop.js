@@ -14,7 +14,41 @@
     const storageKey = "python-fitness:programme-cart";
     const sku = addButton.dataset.sku;
     const localDemo = ["localhost", "127.0.0.1"].includes(location.hostname) && location.port === "5500";
-    const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" })
+    const shopSprachen = {
+        de: {
+            format: "de-DE",
+            warenkorb: "Warenkorb",
+            wirdGesendet: "Testbestellung wird übertragen…",
+            bestellnummerFehlt: "Der Bestellservice hat die Nummer nicht bestätigt.",
+            erpNummerFehlt: "Das ERP hat die Auftragsnummer nicht bestätigt.",
+            erfolgreich: "Testbestellung übernommen. ERP-Auftrag",
+            importFehler: "Bestellung ist gespeichert. Die ERP-Übernahme kann erneut versucht werden.",
+            speicherFehler: "Das Speichern konnte nicht bestätigt werden. Du kannst die Anfrage wiederholen.",
+        },
+        en: {
+            format: "en-GB",
+            warenkorb: "Cart",
+            wirdGesendet: "Sending the test order…",
+            bestellnummerFehlt: "The order service did not confirm the order number.",
+            erpNummerFehlt: "The ERP did not confirm the order number.",
+            erfolgreich: "Test order imported. ERP order",
+            importFehler: "The order was saved. You can try importing it into the ERP again.",
+            speicherFehler: "Saving the order could not be confirmed. You can retry the request.",
+        },
+        ru: {
+            format: "ru-RU",
+            warenkorb: "Корзина",
+            wirdGesendet: "Отправляем тестовый заказ…",
+            bestellnummerFehlt: "Сервис заказов не подтвердил номер заказа.",
+            erpNummerFehlt: "ERP не подтвердила номер заказа.",
+            erfolgreich: "Тестовый заказ импортирован. Номер заказа в ERP:",
+            importFehler: "Заказ сохранён. Можно повторить импорт в ERP.",
+            speicherFehler: "Не удалось подтвердить сохранение заказа. Можно повторить запрос.",
+        },
+    };
+    const sprache = document.documentElement.lang;
+    const texte = shopSprachen[sprache] ?? shopSprachen.de;
+    const price = new Intl.NumberFormat(texte.format, { style: "currency", currency: "EUR" })
         .format(Number(addButton.dataset.priceCents) / 100);
 
     let cart = readCart();
@@ -48,7 +82,7 @@
     function renderCart() {
         filled.hidden = !cart;
         empty.hidden = Boolean(cart);
-        openButton.textContent = cart ? "Warenkorb (1)" : "Warenkorb (0)";
+        openButton.textContent = `${texte.warenkorb} (${cart ? 1 : 0})`;
         document.getElementById("shop-item-price").textContent = price;
         document.getElementById("shop-total").textContent = price;
     }
@@ -94,7 +128,7 @@
         saveCart({ sku, orderId });
         testButton.disabled = true;
         removeButton.disabled = true;
-        showFeedback("Testbestellung wird übertragen…");
+        showFeedback(texte.wirdGesendet);
         let orderSaved = false;
 
         try {
@@ -104,7 +138,7 @@
                 quantity: 1,
             });
             if (order?.order_id !== orderId) {
-                throw new Error("Der Bestellservice hat die Nummer nicht bestätigt.");
+                throw new Error(texte.bestellnummerFehlt);
             }
             orderSaved = true;
             const erp = await postJson(
@@ -112,16 +146,15 @@
                 requestId,
             );
             if (erp?.shop_order_id !== orderId || typeof erp.erp_order_id !== "string") {
-                throw new Error("Das ERP hat die Auftragsnummer nicht bestätigt.");
+                throw new Error(texte.erpNummerFehlt);
             }
             saveCart(null);
-            showFeedback("Testbestellung übernommen. ERP-Auftrag " + erp.erp_order_id + ".", "success");
+            showFeedback(`${texte.erfolgreich} ${erp.erp_order_id}.`, "success");
             if (dialog.open) dialog.querySelector(".cart-close").focus();
         } catch (error) {
-            const stage = orderSaved
-                ? "Bestellung ist gespeichert. Die ERP-Übernahme kann erneut versucht werden."
-                : "Das Speichern konnte nicht bestätigt werden. Du kannst die Anfrage wiederholen.";
-            showFeedback(stage + " " + error.message, "error");
+            const stage = orderSaved ? texte.importFehler : texte.speicherFehler;
+            console.error(error);
+            showFeedback(sprache === "de" ? `${stage} ${error.message}` : stage, "error");
         } finally {
             testButton.disabled = false;
             removeButton.disabled = false;
