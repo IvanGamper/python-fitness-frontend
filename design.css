@@ -62,6 +62,26 @@ body.code-page {
     outline-offset: 3px;
 }
 
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1003;
+    padding: 0.75rem 1rem;
+    background: var(--pf-accent);
+    color: var(--pf-ink);
+    font-weight: 700;
+    clip-path: inset(50%);
+}
+
+.skip-link:focus {
+    clip-path: none;
+}
+
+#main-content {
+    scroll-margin-top: calc(var(--pf-nav-height) + 1rem);
+}
+
 .hero-nav,
 .code-page .hero-nav {
     border-bottom: 1px solid var(--pf-dark-line);
