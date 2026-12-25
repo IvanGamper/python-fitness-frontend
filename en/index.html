@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description"
+          content="Python Fitness combines strength training, active mobility and body control. Build strength and movement control throughout your range of motion.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://pythonfitness.de/en/">
+    <link rel="alternate" hreflang="de" href="https://pythonfitness.de/">
+    <link rel="alternate" hreflang="en" href="https://pythonfitness.de/en/">
+    <link rel="alternate" hreflang="ru" href="https://pythonfitness.de/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://pythonfitness.de/">
+    <meta charset="UTF-8">
+    <title>Python Fitness</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=20261206-1">
+    <link rel="stylesheet" href="../design.css?v=startseite-4">
+</head>
+<body class="home-page site-page">
+
+<nav class="hero-nav site-nav" aria-label="Main navigation">
+    <a class="nav-brand" href="#top" aria-label="Python Fitness home">
+        PYTHON FITNESS
+    </a>
+
+    <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Open menu"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>MENU</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Close menu">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/index.html">Programs</a>
+            <a href="../coaching/index.html">Coaching</a>
+            <a href="../about/index.html">About</a>
+            <details class="workout-nav">
+                <summary>Workout</summary>
+                <div class="workout-submenu">
+                    <a href="../workout/index.html">Workout of the Day</a>
+                    <a href="../code/index.html">Workout Generator</a>
+                    <a href="../workout/uebungen.html">Exercise Library</a>
+                    <a href="../workout/pump-pause.html">Pump &amp; Pause</a>
+                </div>
+            </details>
+            <a href="../blog/index.html">Blog</a>
+        </div>
+        <nav class="language-switcher" aria-label="Language">
+            <a href="../" lang="de" hreflang="de">Deutsch</a>
+            <a href="../en/" lang="en" hreflang="en" aria-current="page">English</a>
+            <a href="../ru/" lang="ru" hreflang="ru">Русский</a>
+        </nav>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness on Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness on YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+
+<div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+<aside id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <div class="cookie-content">
+        <div class="cookie-copy">
+            <h3 id="cookie-title">Cookies and privacy</h3>
+            <p>
+                Google Analytics is enabled only with your consent.
+                <a href="../datenschutz.html">Privacy policy</a>
+            </p>
+        </div>
+        <div class="cookie-actions">
+            <button id="cookie-accept" class="cookie-button accept" type="button">Accept</button>
+            <button id="cookie-reject" class="cookie-button reject" type="button">Decline</button>
+        </div>
+    </div>
+</aside>
+
+<img class="home-background" src="../images/home-handstand-background.png" alt="" fetchpriority="high" decoding="async">
+<video id="home-background-video" class="home-background home-background-video" aria-hidden="true"
+       data-source="../Videos/python-fitness-hintergrund.mp4" poster="../images/home-handstand-background.png"
+       muted loop playsinline preload="none" hidden></video>
+
+<header id="top" class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Movement &amp; Mobility Coaching</p>
+        <h1>Move your body.<br>Train your mind.</h1>
+        <p class="hero-lead">
+            Build strength, mobility and control with personal coaching
+            in Bruchsal and online.
+        </p>
+
+        <div class="hero-actions">
+            <a class="hero-action-primary" href="#angebot">Explore coaching</a>
+            <a class="hero-action-secondary" href="../code/index.html">Build a workout</a>
+        </div>
+
+        <button type="button" class="home-video-toggle" id="home-video-toggle" hidden>
+            Play background video
+        </button>
+    </div>
+</header>
+
+<main>
+<section id="newsletter" class="newsletter-section" aria-labelledby="guide-title">
+    <div class="newsletter-content">
+        <div class="newsletter-intro">
+            <h2 id="guide-title">Your free handstand guide</h2>
+            <p>Get a PDF with beginner exercises by email, plus the newsletter with training tips.</p>
+        </div>
+
+        <div>
+            <form id="signup-form">
+                <label for="email">Email address</label>
+                <div class="signup-fields">
+                    <input type="email" id="email" placeholder="Your email address" autocomplete="email" required>
+                    <button type="submit">Get the guide</button>
+                </div>
+            </form>
+
+            <div id="download-area" aria-live="polite"></div>
+        </div>
+    </div>
+</section>
+
+<section id="erholungscheck" class="recovery-check" aria-labelledby="recovery-check-title">
+    <div class="recovery-check-card">
+        <h2 id="recovery-check-title">Are you recovering well between workouts?</h2>
+        <p>Five quick questions about performance, fatigue, sleep and training load.</p>
+
+        <details>
+            <summary>Open the recovery check</summary>
+            <form id="recovery-check-form" class="recovery-check-form" autocomplete="off" hidden>
+                <p>Think about the past two weeks as you answer.</p>
+
+                <fieldset>
+                    <legend>Have you repeatedly performed below your usual level in similar workouts?</legend>
+                    <label><input type="radio" name="leistung" value="ja" required> Yes</label>
+                    <label><input type="radio" name="leistung" value="nein"> No</label>
+                    <label><input type="radio" name="leistung" value="unsicher"> Unsure</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Have you felt unusually tired, even after a rest day or an easier workout?</legend>
+                    <label><input type="radio" name="muedigkeit" value="ja" required> Yes</label>
+                    <label><input type="radio" name="muedigkeit" value="nein"> No</label>
+                    <label><input type="radio" name="muedigkeit" value="unsicher"> Unsure</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Have you been sleeping worse than usual more often?</legend>
+                    <label><input type="radio" name="schlaf" value="ja" required> Yes</label>
+                    <label><input type="radio" name="schlaf" value="nein"> No</label>
+                    <label><input type="radio" name="schlaf" value="unsicher"> Unsure</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Have your muscles felt heavy for longer than usual after your regular workouts?</legend>
+                    <label><input type="radio" name="erholung" value="ja" required> Yes</label>
+                    <label><input type="radio" name="erholung" value="nein"> No</label>
+                    <label><input type="radio" name="erholung" value="unsicher"> Unsure</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Have you increased your training without making more time to recover?</legend>
+                    <label><input type="radio" name="belastung" value="ja" required> Yes</label>
+                    <label><input type="radio" name="belastung" value="nein"> No</label>
+                    <label><input type="radio" name="belastung" value="unsicher"> Unsure</label>
+                </fieldset>
+
+                <button type="submit">Show my results</button>
+                <p id="recovery-check-progress">0 of 5 questions answered</p>
+                <div id="recovery-check-result" class="recovery-check-result" role="region"
+                     aria-labelledby="recovery-result-title" aria-describedby="recovery-result-text"
+                     tabindex="-1" hidden>
+                    <h3 id="recovery-result-title"></h3>
+                    <p id="recovery-result-text"></p>
+                </div>
+                <p class="recovery-check-note">Your answers are assessed in your browser. The result is for guidance.
+                    Diagnosing overtraining syndrome requires a medical evaluation.
+                    <a href="https://doi.org/10.1080/17461391.2012.730061">Scientific background (ECSS and ACSM)</a>
+                </p>
+            </form>
+            <noscript><p>Enable JavaScript to see your results in the browser.</p></noscript>
+        </details>
+    </div>
+</section>
+
+<section id="ueber-ivan" class="about">
+    <div class="about-text">
+        <p class="eyebrow">About me</p>
+        <h2>Hi, I’m Ivan.</h2>
+
+        <p>
+            From the pool to the weight room, from CrossFit to the handstand.
+            My training took me through bodybuilding and CrossFit before I focused on mobility.
+            Today I work on handstands, shoulder strength and controlled overhead movement.
+        </p>
+
+        <p>
+            I have Russian roots, call Swabia home and take a straightforward approach.
+            In coaching, I show you exercises and teach you how to manage
+            your own training over time.
+        </p>
+
+        <div class="about-stats">
+            <div class="about-stat">
+                <strong>20+</strong>
+                <span>Years in sport</span>
+            </div>
+            <div class="about-stat">
+                <strong>10+</strong>
+                <span>Years of handstands &amp; mobility</span>
+            </div>
+            <div class="about-stat">
+                <strong>1:1</strong>
+                <span>Focused on you</span>
+            </div>
+        </div>
+
+        <a href="../about/index.html" class="about-link">More about me and my coaching</a>
+    </div>
+
+    <figure class="about-image">
+        <img src="../images/about.jpg" alt="Ivan Gamper by the sea" loading="lazy">
+    </figure>
+</section>
+
+<section id="python-fitness-entstehung" aria-labelledby="python-fitness-entstehung-title">
+    <div class="section-intro">
+        <h2 id="python-fitness-entstehung-title">How Python Fitness started</h2>
+        <p>
+            Retraining as an IT specialist and new tools like AI helped me realise a dream:
+            building my own website and blog. I did it “almost on my own”. 🙂
+            It’s one way I’m moving forward in both IT and coaching.
+        </p>
+        <p>
+            The site is hosted <strong>for free</strong> on GitHub Pages. My domain is registered
+            with netcup and costs me €5 a year.
+        </p>
+        <p>
+            There’s a backend, too. I use Render, FastAPI and Python to send the PDF by email.
+            If you’d like to build something similar, feel free to get in touch.
+        </p>
+    </div>
+</section>
+
+<section id="angebot" class="offer-section">
+    <div class="section-intro">
+        <h2>Ways to train with me</h2>
+        <p>We’ll discuss personal coaching prices in a free introductory call.</p>
+    </div>
+
+    <div class="offer-main-grid">
+        <article class="main-offer-card">
+            <h3>Online coaching</h3>
+            <p>
+                Get a tailored training plan, video calls and feedback on clips of your exercises.
+                Train wherever it fits into your routine.
+            </p>
+            <a
+                class="offer-button"
+                href="https://wa.me/4915754977206?text=Hi%20Ivan%2C%20I%E2%80%99d%20like%20to%20send%20you%20a%20video%20for%20a%20movement%20review."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Send a video for review</a>
+        </article>
+
+        <article class="main-offer-card">
+            <h3>Personal training</h3>
+            <p>
+                One-to-one training in and around Bruchsal. We work on your technique
+                and adapt the exercises and plan to your goal.
+            </p>
+            <a class="offer-button" href="#kontakt">Book an introductory call</a>
+        </article>
+
+        <article id="programme" class="main-offer-card">
+            <h3>Get started on your own</h3>
+            <p>
+                Start with the free handstand guide. The PDF walks you through
+                exercises for your first handstand sessions.
+            </p>
+            <a class="offer-button" href="#newsletter">Get the handstand guide</a>
+        </article>
+    </div>
+</section>
+
+
+<section id="skills" class="skills-section">
+    <div class="section-intro">
+        <p class="eyebrow">What you’ll learn</p>
+        <h2>Strength, skills and breathing</h2>
+        <p>I focus on adapting training for shoulder pain and getting back to exercise after shoulder rehab.</p>
+    </div>
+
+    <div class="skills-grid">
+        <article class="skill-card featured">
+            <span class="skill-label">My focus</span>
+            <h3>Shoulder training with discomfort</h3>
+            <p>We adapt the exercises and training load to your shoulder and build strength and control gradually.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Strength training &amp; muscle growth</h3>
+            <p>Refine your technique in lat pulldowns, rows and lateral raises so you can target the muscles you want to train.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Handstand</h3>
+            <p>Progress from wall practice to a freestanding handstand. We work on alignment, balance and control.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Front split &amp; middle split</h3>
+            <p>Work towards front and middle splits step by step with active mobility and control.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Standing backbend</h3>
+            <p>Learn to move into a backbend from standing, gradually and with control.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Diaphragmatic breathing &amp; pranayama</h3>
+            <p>Explore diaphragmatic breathing and simple pranayama exercises.</p>
+        </article>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+<section id="proof" class="proof-section">
+    <div class="proof-copy">
+        <p class="eyebrow">Training in motion</p>
+        <h2>See my training in action</h2>
+        <p>On Instagram, I share handstand practice, mobility work and a look at how I train.</p>
+        <a
+            href="https://www.instagram.com/vanja_gamper/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-button"
+        >Ivan on Instagram</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="../images/hero.jpg" alt="Ivan holding a freestanding handstand on a wooden post by the sea"
+             width="3840" height="2160" loading="lazy">
+    </div>
+</section>
+
+<section id="instagram" aria-labelledby="instagram-title">
+    <h2 id="instagram-title">Latest from Instagram</h2>
+
+    <p id="instagram-status" role="status">Loading Instagram posts…</p>
+    <ul id="instagram-posts" class="instagram-posts" hidden></ul>
+
+    <a href="https://www.instagram.com/vanja_gamper/">@vanja_gamper on Instagram</a>
+</section>
+
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="index.html">Python Fitness</a></h2>
+            <p>Personal training &amp; mobility<br>In person, outdoors and online</p>
+            <p>Bruchsal and the Karlsruhe area</p>
+        </div>
+
+        <div>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="../programme/index.html">Programs</a></li>
+                <li><a href="../coaching/index.html">Coaching</a></li>
+                <li><a href="../about/index.html">About</a></li>
+                <li><a href="../blog/index.html">Blog</a></li>
+                <li><a href="index.html#newsletter">Handstand guide</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Contact</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=Hi%20Ivan%2C%20I%E2%80%99m%20interested%20in%20a%20free%20introductory%20call."
+                       target="_blank" rel="noopener noreferrer">Free introductory call via WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../datenschutz.html">Privacy</a>
+        <p>This site does not replace medical advice.</p>
+    </div>
+</footer>
+
+<script src="../script.js?v=home-languages-1"></script>
+<script src="../recovery-check.js?v=2"></script>
+
+
+<script src="../cookie-consent.js?v=20261105-1"></script>
+</body>
+</html>

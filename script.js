@@ -1,5 +1,45 @@
 const BACKEND_URL = "https://python-fitness-backend.onrender.com";
 
+const seitenTexte = {
+    de: {
+        menueOeffnen: "Menü öffnen",
+        menueSchliessen: "Menü schließen",
+        videoAbspielen: "Hintergrundvideo abspielen",
+        videoPausieren: "Hintergrundvideo pausieren",
+        guideLaden: "Anmeldung läuft...",
+        guideErfolg: "Danke für deine Anmeldung! Du erhältst in Kürze eine E-Mail mit dem Guide.",
+        guideFehler: "Es gab ein Problem mit deiner Anmeldung. Bitte versuche es später erneut.",
+        instagramLeer: "Es sind noch keine Beiträge verfügbar.",
+        instagramFehler: "Instagram-Beiträge sind gerade nicht verfügbar.",
+        instagramBeitrag: "Beitrag auf Instagram ansehen",
+    },
+    en: {
+        menueOeffnen: "Open menu",
+        menueSchliessen: "Close menu",
+        videoAbspielen: "Play background video",
+        videoPausieren: "Pause background video",
+        guideLaden: "Signing you up…",
+        guideErfolg: "Thanks for signing up! You’ll receive an email with the guide shortly.",
+        guideFehler: "We couldn’t complete your sign-up. Please try again later.",
+        instagramLeer: "There are no posts to show yet.",
+        instagramFehler: "Instagram posts are currently unavailable.",
+        instagramBeitrag: "View post on Instagram",
+    },
+    ru: {
+        menueOeffnen: "Открыть меню",
+        menueSchliessen: "Закрыть меню",
+        videoAbspielen: "Воспроизвести фоновое видео",
+        videoPausieren: "Приостановить фоновое видео",
+        guideLaden: "Подписываем тебя…",
+        guideErfolg: "Спасибо за подписку! Скоро ты получишь письмо с гидом.",
+        guideFehler: "Не удалось оформить подписку. Попробуй ещё раз позже.",
+        instagramLeer: "Публикаций пока нет.",
+        instagramFehler: "Сейчас публикации из Instagram недоступны.",
+        instagramBeitrag: "Посмотреть публикацию в Instagram",
+    },
+};
+const texte = seitenTexte[document.documentElement.lang] ?? seitenTexte.de;
+
 const bewegungErlaubt = window.matchMedia("(prefers-reduced-motion: no-preference)");
 
 function blendeSanftEin(element) {
@@ -32,7 +72,7 @@ function initialisiereNavigation() {
         panel.classList.toggle("open", isOpen);
         document.body.classList.toggle("menu-open", isOpen);
         toggle.setAttribute("aria-expanded", String(isOpen));
-        toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
+        toggle.setAttribute("aria-label", isOpen ? texte.menueSchliessen : texte.menueOeffnen);
         backdrop?.classList.toggle("open", isOpen);
         if (!isOpen && workoutMenu) workoutMenu.open = false;
     };
@@ -96,8 +136,8 @@ function initialisiereHintergrundvideo() {
 
     const aktualisiereVideoSchalter = () => {
         videoSchalter.textContent = hintergrundVideo.paused
-            ? "Hintergrundvideo abspielen"
-            : "Hintergrundvideo pausieren";
+            ? texte.videoAbspielen
+            : texte.videoPausieren;
     };
 
     const spieleHintergrundVideo = () => {
@@ -153,7 +193,9 @@ function initialisiereGuideFormular() {
 
         if (!email) return;
 
-        downloadArea.innerHTML = "Anmeldung läuft...";
+        const meldung = document.createElement("p");
+        meldung.textContent = texte.guideLaden;
+        downloadArea.replaceChildren(meldung);
 
         try {
             const response = await fetch(`${BACKEND_URL}/signup`, {
@@ -166,22 +208,15 @@ function initialisiereGuideFormular() {
                 throw new Error("Serverfehler");
             }
 
-            downloadArea.innerHTML = `
-                <p style="color: green; font-weight: bold;">
-                Danke für deine Anmeldung!
-                Du erhältst in Kürze eine E-Mail mit dem Download-Link.
-                </p>
-            `;
+            meldung.textContent = texte.guideErfolg;
+            meldung.style.color = "green";
+            meldung.style.fontWeight = "bold";
 
             signupForm.reset();
 
         } catch (error) {
-            downloadArea.innerHTML = `
-                <p style="color: red;">
-                Es gab ein Problem mit deiner Anmeldung.
-                Bitte versuche es später erneut.
-                </p>
-            `;
+            meldung.textContent = texte.guideFehler;
+            meldung.style.color = "red";
             console.error(error);
         }
     });
@@ -199,7 +234,7 @@ async function initialisiereInstagramFeed() {
 
         const beitraege = await response.json();
         if (beitraege.length === 0) {
-            status.textContent = "Es sind noch keine Beiträge verfügbar.";
+            status.textContent = texte.instagramLeer;
             return;
         }
 
@@ -219,7 +254,7 @@ async function initialisiereInstagramFeed() {
             }
 
             const text = document.createElement("span");
-            text.textContent = beitrag.caption || "Beitrag auf Instagram ansehen";
+            text.textContent = beitrag.caption || texte.instagramBeitrag;
 
             link.append(text);
             karte.append(link);
@@ -229,7 +264,7 @@ async function initialisiereInstagramFeed() {
         liste.hidden = false;
         status.hidden = true;
     } catch {
-        status.textContent = "Instagram-Beiträge sind gerade nicht verfügbar.";
+        status.textContent = texte.instagramFehler;
     }
 }
 

@@ -120,6 +120,35 @@ body.code-page {
     text-underline-offset: 0.28em;
 }
 
+.language-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    border-radius: 6px;
+    color: var(--pf-dark-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.language-switcher a:is(:hover, :focus-visible) {
+    background: var(--pf-dark-surface);
+}
+
+.language-switcher a[aria-current="page"] {
+    color: var(--pf-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
 .workout-nav {
     position: relative;
     color: var(--pf-dark-text);

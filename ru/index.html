@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta name="description"
+          content="Python Fitness объединяет силовые тренировки, активную мобильность и контроль движений. Развивай силу и контроль во всём диапазоне движений.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://pythonfitness.de/ru/">
+    <link rel="alternate" hreflang="de" href="https://pythonfitness.de/">
+    <link rel="alternate" hreflang="en" href="https://pythonfitness.de/en/">
+    <link rel="alternate" hreflang="ru" href="https://pythonfitness.de/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://pythonfitness.de/">
+    <meta charset="UTF-8">
+    <title>Python Fitness</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../style.css?v=20261206-1">
+    <link rel="stylesheet" href="../design.css?v=startseite-4">
+</head>
+<body class="home-page site-page">
+
+<nav class="hero-nav site-nav" aria-label="Главное меню">
+    <a class="nav-brand" href="#top" aria-label="Главная страница Python Fitness">
+        PYTHON FITNESS
+    </a>
+
+    <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Открыть меню"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div id="nav-panel" class="nav-panel">
+        <div class="nav-panel-header">
+            <span>МЕНЮ</span>
+            <button id="nav-close" class="nav-close" type="button" aria-label="Закрыть меню">×</button>
+        </div>
+
+        <div class="nav-panel-links">
+            <a href="../programme/index.html">Программы</a>
+            <a href="../coaching/index.html">Тренировки</a>
+            <a href="../about/index.html">Обо мне</a>
+            <details class="workout-nav">
+                <summary>Тренировки и упражнения</summary>
+                <div class="workout-submenu">
+                    <a href="../workout/index.html">Тренировка дня</a>
+                    <a href="../code/index.html">Генератор тренировок</a>
+                    <a href="../workout/uebungen.html">Библиотека упражнений</a>
+                    <a href="../workout/pump-pause.html">Pump &amp; Pause</a>
+                </div>
+            </details>
+            <a href="../blog/index.html">Блог</a>
+        </div>
+        <nav class="language-switcher" aria-label="Язык">
+            <a href="../" lang="de" hreflang="de">Deutsch</a>
+            <a href="../en/" lang="en" hreflang="en">English</a>
+            <a href="../ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+        </nav>
+    </div>
+
+    <div class="nav-social">
+        <a class="nav-social-link" href="https://www.instagram.com/vanja_gamper/"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness в Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </a>
+        <a class="nav-social-link" href="https://www.youtube.com/@fitnessfilosofie2886"
+           target="_blank" rel="noopener noreferrer" aria-label="Python Fitness на YouTube">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"></rect>
+                <path d="M10 8.5L16 12L10 15.5Z" fill="currentColor" stroke="none"></path>
+            </svg>
+        </a>
+    </div>
+</nav>
+
+<div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+<aside id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <div class="cookie-content">
+        <div class="cookie-copy">
+            <h3 id="cookie-title">Файлы cookie и конфиденциальность</h3>
+            <p>
+                Google Analytics включается только с твоего согласия.
+                <a href="../datenschutz.html">Политика конфиденциальности</a>
+            </p>
+        </div>
+        <div class="cookie-actions">
+            <button id="cookie-accept" class="cookie-button accept" type="button">Принять</button>
+            <button id="cookie-reject" class="cookie-button reject" type="button">Отклонить</button>
+        </div>
+    </div>
+</aside>
+
+<img class="home-background" src="../images/home-handstand-background.png" alt="" fetchpriority="high" decoding="async">
+<video id="home-background-video" class="home-background home-background-video" aria-hidden="true"
+       data-source="../Videos/python-fitness-hintergrund.mp4" poster="../images/home-handstand-background.png"
+       muted loop playsinline preload="none" hidden></video>
+
+<header id="top" class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Тренировки на подвижность и контроль движений</p>
+        <h1>Движение для тела.<br>Тренировка для ума.</h1>
+        <p class="hero-lead">
+            Развивай силу, подвижность и контроль движений.
+            Индивидуальные тренировки в Брухзале и онлайн.
+        </p>
+
+        <div class="hero-actions">
+            <a class="hero-action-primary" href="#angebot">Узнать о тренировках</a>
+            <a class="hero-action-secondary" href="../code/index.html">Составить тренировку</a>
+        </div>
+
+        <button type="button" class="home-video-toggle" id="home-video-toggle" hidden>
+            Воспроизвести фоновое видео
+        </button>
+    </div>
+</header>
+
+<main>
+<section id="newsletter" class="newsletter-section" aria-labelledby="guide-title">
+    <div class="newsletter-content">
+        <div class="newsletter-intro">
+            <h2 id="guide-title">Твой бесплатный гид по стойке на руках</h2>
+            <p>Ты получишь на почту PDF с упражнениями для начинающих и рассылку с советами по тренировкам.</p>
+        </div>
+
+        <div>
+            <form id="signup-form">
+                <label for="email">Адрес электронной почты</label>
+                <div class="signup-fields">
+                    <input type="email" id="email" placeholder="Твой адрес электронной почты" autocomplete="email" required>
+                    <button type="submit">Получить гид</button>
+                </div>
+            </form>
+
+            <div id="download-area" aria-live="polite"></div>
+        </div>
+    </div>
+</section>
+
+<section id="erholungscheck" class="recovery-check" aria-labelledby="recovery-check-title">
+    <div class="recovery-check-card">
+        <h2 id="recovery-check-title">Успеваешь ли ты восстанавливаться между тренировками?</h2>
+        <p>Пять коротких вопросов о результатах, усталости, сне и тренировочной нагрузке.</p>
+
+        <details>
+            <summary>Пройти проверку восстановления</summary>
+            <form id="recovery-check-form" class="recovery-check-form" autocomplete="off" hidden>
+                <p>Отвечая, вспомни последние две недели.</p>
+
+                <fieldset>
+                    <legend>Случалось ли, что на похожих тренировках твои результаты несколько раз были ниже обычного?</legend>
+                    <label><input type="radio" name="leistung" value="ja" required> Да</label>
+                    <label><input type="radio" name="leistung" value="nein"> Нет</label>
+                    <label><input type="radio" name="leistung" value="unsicher"> Не знаю</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Была ли у тебя необычная усталость даже после дня отдыха или лёгкой тренировки?</legend>
+                    <label><input type="radio" name="muedigkeit" value="ja" required> Да</label>
+                    <label><input type="radio" name="muedigkeit" value="nein"> Нет</label>
+                    <label><input type="radio" name="muedigkeit" value="unsicher"> Не знаю</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Чаще ли качество твоего сна было хуже обычного?</legend>
+                    <label><input type="radio" name="schlaf" value="ja" required> Да</label>
+                    <label><input type="radio" name="schlaf" value="nein"> Нет</label>
+                    <label><input type="radio" name="schlaf" value="unsicher"> Не знаю</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>После привычных тренировок тяжесть в мышцах держалась дольше, чем обычно?</legend>
+                    <label><input type="radio" name="erholung" value="ja" required> Да</label>
+                    <label><input type="radio" name="erholung" value="nein"> Нет</label>
+                    <label><input type="radio" name="erholung" value="unsicher"> Не знаю</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Увеличилась ли твоя тренировочная нагрузка без дополнительного времени на восстановление?</legend>
+                    <label><input type="radio" name="belastung" value="ja" required> Да</label>
+                    <label><input type="radio" name="belastung" value="nein"> Нет</label>
+                    <label><input type="radio" name="belastung" value="unsicher"> Не знаю</label>
+                </fieldset>
+
+                <button type="submit">Показать результат</button>
+                <p id="recovery-check-progress">Дано ответов: 0 из 5</p>
+                <div id="recovery-check-result" class="recovery-check-result" role="region"
+                     aria-labelledby="recovery-result-title" aria-describedby="recovery-result-text"
+                     tabindex="-1" hidden>
+                    <h3 id="recovery-result-title"></h3>
+                    <p id="recovery-result-text"></p>
+                </div>
+                <p class="recovery-check-note">Ответы обрабатываются прямо в твоём браузере. Результат носит ориентировочный характер.
+                    При подозрении на синдром перетренированности нужна консультация врача.
+                    <a href="https://doi.org/10.1080/17461391.2012.730061">Научное обоснование (ECSS и ACSM)</a>
+                </p>
+            </form>
+            <noscript><p>Чтобы увидеть результат, включи JavaScript в браузере.</p></noscript>
+        </details>
+    </div>
+</section>
+
+<section id="ueber-ivan" class="about">
+    <div class="about-text">
+        <p class="eyebrow">Обо мне</p>
+        <h2>Привет, я Иван.</h2>
+
+        <p>
+            От бассейна к железу, от кроссфита к стойке на руках.
+            Через бодибилдинг и кроссфит я пришёл к тренировкам на подвижность.
+            Сейчас я сосредоточен на стойке на руках, работе с плечами и контроле движений над головой.
+        </p>
+
+        <p>
+            У меня русские корни, мой дом в Швабии, и я привык говорить прямо.
+            На тренировках я показываю упражнения и объясняю, как со временем
+            научиться самостоятельно управлять своим тренировочным процессом.
+        </p>
+
+        <div class="about-stats">
+            <div class="about-stat">
+                <strong>20+</strong>
+                <span>Лет в спорте</span>
+            </div>
+            <div class="about-stat">
+                <strong>10+</strong>
+                <span>Лет работы над стойкой и подвижностью</span>
+            </div>
+            <div class="about-stat">
+                <strong>1:1</strong>
+                <span>Всё внимание тебе</span>
+            </div>
+        </div>
+
+        <a href="../about/index.html" class="about-link">Подробнее обо мне и моих тренировках</a>
+    </div>
+
+    <figure class="about-image">
+        <img src="../images/about.jpg" alt="Иван Гампер на берегу моря" loading="lazy">
+    </figure>
+</section>
+
+<section id="python-fitness-entstehung" aria-labelledby="python-fitness-entstehung-title">
+    <div class="section-intro">
+        <h2 id="python-fitness-entstehung-title">Как появился Python Fitness</h2>
+        <p>
+            Переобучение на ИТ-специалиста и новые технологии вроде ИИ помогли мне
+            осуществить мечту и создать собственный сайт с блогом. «Почти самостоятельно». 🙂
+            Так я стараюсь развиваться в двух направлениях: в ИТ и в тренировках.
+        </p>
+        <p>
+            Сайт <strong>бесплатно</strong> размещён на GitHub Pages. Домен зарегистрирован
+            через netcup и обходится мне в 5 евро в год.
+        </p>
+        <p>
+            У сайта есть и серверная часть. С помощью Render, FastAPI и Python я отправляю
+            PDF по электронной почте. Если хочешь сделать что-то похожее, напиши мне.
+        </p>
+    </div>
+</section>
+
+<section id="angebot" class="offer-section">
+    <div class="section-intro">
+        <h2>Как можно тренироваться со мной</h2>
+        <p>Стоимость индивидуальных тренировок обсудим на бесплатной первой консультации.</p>
+    </div>
+
+    <div class="offer-main-grid">
+        <article class="main-offer-card">
+            <h3>Онлайн-тренировки</h3>
+            <p>
+                Индивидуальный план, видеозвонки и обратная связь по видео с упражнениями.
+                Тренируйся там, где тебе удобно.
+            </p>
+            <a
+                class="offer-button"
+                href="https://wa.me/4915754977206?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%98%D0%B2%D0%B0%D0%BD!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D1%82%D0%B5%D0%B1%D0%B5%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%20%D0%BD%D0%B0%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B8."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Отправить видео на разбор</a>
+        </article>
+
+        <article class="main-offer-card">
+            <h3>Персональные тренировки</h3>
+            <p>
+                Занятия один на один в Брухзале и окрестностях. Мы работаем над техникой
+                и подбираем упражнения и план под твою цель.
+            </p>
+            <a class="offer-button" href="#kontakt">Записаться на первую консультацию</a>
+        </article>
+
+        <article id="programme" class="main-offer-card">
+            <h3>Начни самостоятельно</h3>
+            <p>
+                Начни с бесплатного гида по стойке на руках. В PDF собраны упражнения,
+                с которых можно начать тренировки.
+            </p>
+            <a class="offer-button" href="#newsletter">Получить гид по стойке на руках</a>
+        </article>
+    </div>
+</section>
+
+
+<section id="skills" class="skills-section">
+    <div class="section-intro">
+        <p class="eyebrow">Чему ты научишься</p>
+        <h2>Сила, навыки и дыхание</h2>
+        <p>Я специализируюсь на адаптации тренировок при боли в плече и возвращении к нагрузкам после реабилитации.</p>
+    </div>
+
+    <div class="skills-grid">
+        <article class="skill-card featured">
+            <span class="skill-label">Моя специализация</span>
+            <h3>Тренировка плеч при дискомфорте</h3>
+            <p>Мы подбираем упражнения и нагрузку с учётом состояния плеча и постепенно развиваем силу и контроль.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Силовые тренировки и рост мышц</h3>
+            <p>Освой технику тяги верхнего блока, горизонтальной тяги и подъёмов рук в стороны, чтобы лучше нагружать нужные мышцы.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Стойка на руках</h3>
+            <p>От стойки у стены к стойке без опоры. Работаем над положением тела, балансом и контролем.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Продольный и поперечный шпагаты</h3>
+            <p>Осваивай продольный и поперечный шпагаты шаг за шагом, развивая активную подвижность и контроль.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Прогиб назад стоя</h3>
+            <p>Научись постепенно и подконтрольно выполнять прогиб назад из положения стоя.</p>
+        </article>
+
+        <article class="skill-card">
+            <h3>Диафрагмальное дыхание и пранаяма</h3>
+            <p>Познакомься с осознанным диафрагмальным дыханием и простыми упражнениями из пранаямы.</p>
+        </article>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+<section id="proof" class="proof-section">
+    <div class="proof-copy">
+        <p class="eyebrow">Тренировки в движении</p>
+        <h2>Мои тренировки на видео</h2>
+        <p>В Instagram я показываю стойку на руках, упражнения на подвижность и свои тренировки.</p>
+        <a
+            href="https://www.instagram.com/vanja_gamper/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-button"
+        >Иван в Instagram</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="../images/hero.jpg" alt="Иван стоит на руках на деревянном столбе у моря"
+             width="3840" height="2160" loading="lazy">
+    </div>
+</section>
+
+<section id="instagram" aria-labelledby="instagram-title">
+    <h2 id="instagram-title">Новое в Instagram</h2>
+
+    <p id="instagram-status" role="status">Загружаем публикации из Instagram…</p>
+    <ul id="instagram-posts" class="instagram-posts" hidden></ul>
+
+    <a href="https://www.instagram.com/vanja_gamper/">@vanja_gamper в Instagram</a>
+</section>
+
+</main>
+
+<footer class="shared-footer">
+    <div class="shared-footer-columns">
+        <div class="shared-footer-brand">
+            <h2><a href="index.html">Python Fitness</a></h2>
+            <p>Персональные тренировки и мобильность<br>Очно, на улице и онлайн</p>
+            <p>Брухзаль и окрестности Карлсруэ</p>
+        </div>
+
+        <div>
+            <h2>Навигация</h2>
+            <ul>
+                <li><a href="../programme/index.html">Программы</a></li>
+                <li><a href="../coaching/index.html">Тренировки</a></li>
+                <li><a href="../about/index.html">Обо мне</a></li>
+                <li><a href="../blog/index.html">Блог</a></li>
+                <li><a href="index.html#newsletter">Гид по стойке на руках</a></li>
+            </ul>
+        </div>
+
+        <div id="kontakt">
+            <h2>Контакты</h2>
+            <ul>
+                <li>
+                    <a href="https://wa.me/4915754977206?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%98%D0%B2%D0%B0%D0%BD!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B2%D1%83%D1%8E%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E."
+                       target="_blank" rel="noopener noreferrer">Первая консультация через WhatsApp</a>
+                </li>
+                <li><a href="mailto:ivangamper1991@gmail.com">ivangamper1991@gmail.com</a></li>
+                <li>
+                    <a href="https://www.instagram.com/vanja_gamper/"
+                       target="_blank" rel="noopener noreferrer">Instagram @vanja_gamper</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="shared-footer-bottom">
+        <p>© 2026 Ivan Gamper</p>
+        <a href="../datenschutz.html">Конфиденциальность</a>
+        <p>Информация на сайте не заменяет консультацию врача.</p>
+    </div>
+</footer>
+
+<script src="../script.js?v=home-languages-1"></script>
+<script src="../recovery-check.js?v=2"></script>
+
+
+<script src="../cookie-consent.js?v=20261105-1"></script>
+</body>
+</html>
